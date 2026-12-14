@@ -1,0 +1,129 @@
+$row-height: 128px;
+$gap: 20px;
+
+.surveys__title {
+  font-family: var(--font-display);
+  font-size: 56px; // Annahme
+  color: var(--color-accent);
+  text-align: center;
+}
+
+.surveys__inner {
+  max-width: 1045px; // aus Screenshot hochgerechnet
+  margin-inline: auto;
+}
+
+.surveys__subtitle {
+  margin-top: 48px;
+  margin-bottom: 24px;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.ending-soon {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.chips {
+  display: flex;
+  gap: 24px;
+}
+
+.chip {
+  padding: 4px 12px;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-chip-inactive);
+  color: var(--color-text-dark);
+  font-size: 16px;
+  cursor: pointer;
+
+  &--active {
+    background: var(--color-accent);
+  }
+}
+
+.sort__select {
+  appearance: none;
+  padding: 4px 32px 4px 8px;
+  border: none;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M0 0h14L7 8z' fill='white'/%3E%3C/svg%3E")
+    no-repeat right 8px center;
+  color: var(--color-text);
+  font-size: 18px;
+  cursor: pointer;
+
+  option {
+    color: var(--color-text-dark);
+  }
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: $row-height;
+  gap: $gap;
+  margin: 0;
+  padding: 0 24px 0 0; // Platz für Scrollbalken
+  margin-right: -24px;
+  list-style: none;
+  max-height: calc(3 * #{$row-height} + 2 * #{$gap});
+  overflow-y: auto;
+
+  // Firefox
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) transparent;
+
+  // Chromium / Safari
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 4px;
+  }
+}
+
+.empty {
+  opacity: 0.7;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .ending-soon {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+  }
+}

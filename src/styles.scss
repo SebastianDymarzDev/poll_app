@@ -1,0 +1,61 @@
+:root {
+  --color-bg: #35263a;
+  --color-surface: #423446;
+  --color-card: #faf5fe;
+  --color-accent: #ffb770;
+  --color-accent-soft: #ffcfa1;
+  --color-chip-inactive: #fee9d4;
+  --color-text: #ffffff;
+  --color-text-dark: #35263a;
+
+  --font-display: 'DISPLAY_FONT_TBD', system-ui, sans-serif;
+  --font-body: 'BODY_FONT_TBD', system-ui, sans-serif;
+
+  --content-max-width: 1440px;
+  --content-padding: 112px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--content-padding);
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --content-padding: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --content-padding: 20px;
+  }
+}

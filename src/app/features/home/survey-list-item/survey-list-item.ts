@@ -1,0 +1,13 @@
+import { Component, input } from '@angular/core';
+import { Survey } from '../../../core/models/survey.model';
+import { EndsInPipe } from '../../../shared/pipes/ends-in.pipe';
+
+@Component({
+  selector: 'app-survey-list-item',
+  imports: [EndsInPipe],
+  templateUrl: './survey-list-item.html',
+  styleUrl: './survey-list-item.scss',
+})
+export class SurveyListItem {
+  readonly survey = input.required<Survey>();
+}

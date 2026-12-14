@@ -1,0 +1,57 @@
+<section class="surveys container">
+  <h2 class="surveys__title">Your surveys</h2>
+
+  <div class="surveys__inner">
+    @if (endingSoon().length) {
+      <h3 class="surveys__subtitle">Ending soon surveys</h3>
+      <div class="ending-soon">
+        @for (survey of endingSoon(); track survey.id) {
+          <app-ending-soon-card [survey]="survey" />
+        }
+      </div>
+    }
+
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Status filter">
+        <button
+          type="button"
+          class="chip"
+          [class.chip--active]="status() === 'active'"
+          [attr.aria-pressed]="status() === 'active'"
+          (click)="setStatus('active')"
+        >
+          Active survey
+        </button>
+        <button
+          type="button"
+          class="chip"
+          [class.chip--active]="status() === 'past'"
+          [attr.aria-pressed]="status() === 'past'"
+          (click)="setStatus('past')"
+        >
+          Past survey
+        </button>
+      </div>
+
+      <label class="sort">
+        <span class="visually-hidden">Sort by categories</span>
+        <select class="sort__select" [value]="category()" (change)="onCategoryChange($event)">
+          <option [value]="all">Sort by categories</option>
+          @for (cat of categories(); track cat) {
+            <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    @if (list().length) {
+      <ul class="list">
+        @for (survey of list(); track survey.id) {
+          <li><app-survey-list-item [survey]="survey" /></li>
+        }
+      </ul>
+    } @else {
+      <p class="empty">No surveys found.</p>
+    }
+  </div>
+</section>

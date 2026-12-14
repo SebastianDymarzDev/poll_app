@@ -1,0 +1,12 @@
+.header {
+  display: flex;
+  align-items: center;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.logo img {
+  display: block;
+  height: 56px; // Annahme
+  width: auto;
+}
