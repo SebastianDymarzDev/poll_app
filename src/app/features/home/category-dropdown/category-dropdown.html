@@ -1,0 +1,40 @@
+<button
+  type="button"
+  class="dropdown__toggle"
+  [class.dropdown__toggle--open]="open()"
+  [attr.aria-expanded]="open()"
+  aria-controls="category-dropdown-menu"
+  (click)="toggle()"
+>
+  Sort by categories
+  <span class="dropdown__arrow" aria-hidden="true"></span>
+</button>
+
+@if (open()) {
+  <ul class="dropdown__menu" id="category-dropdown-menu">
+    <li>
+      <button
+        type="button"
+        class="dropdown__option"
+        [class.dropdown__option--selected]="value() === all"
+        [attr.aria-pressed]="value() === all"
+        (click)="select(all)"
+      >
+        All Surveys
+      </button>
+    </li>
+    @for (cat of categories(); track cat) {
+      <li>
+        <button
+          type="button"
+          class="dropdown__option"
+          [class.dropdown__option--selected]="value() === cat"
+          [attr.aria-pressed]="value() === cat"
+          (click)="select(cat)"
+        >
+          {{ cat }}
+        </button>
+      </li>
+    }
+  </ul>
+}

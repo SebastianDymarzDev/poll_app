@@ -3,12 +3,11 @@ import { SurveyService } from '../../../core/services/survey.service';
 import { SurveyStatus, getSurveyStatus } from '../../../core/models/survey.model';
 import { EndingSoonCard } from '../ending-soon-card/ending-soon-card';
 import { SurveyListItem } from '../survey-list-item/survey-list-item';
-
-const ALL = 'all';
+import { ALL_CATEGORIES, CategoryDropdown } from '../category-dropdown/category-dropdown';
 
 @Component({
   selector: 'app-your-surveys',
-  imports: [EndingSoonCard, SurveyListItem],
+  imports: [EndingSoonCard, SurveyListItem, CategoryDropdown],
   templateUrl: './your-surveys.html',
   styleUrl: './your-surveys.scss',
 })
@@ -16,9 +15,8 @@ export class YourSurveys {
   private readonly surveyService = inject(SurveyService);
   private readonly surveys = this.surveyService.surveys;
 
-  readonly all = ALL;
   readonly status = signal<SurveyStatus>('active');
-  readonly category = signal<string>(ALL);
+  readonly category = signal<string>(ALL_CATEGORIES);
 
   readonly categories = computed(() =>
     [...new Set(this.surveys().map((s) => s.category))].sort((a, b) => a.localeCompare(b)),
@@ -36,15 +34,11 @@ export class YourSurveys {
     const category = this.category();
     return this.surveys()
       .filter((s) => getSurveyStatus(s) === status)
-      .filter((s) => category === ALL || s.category === category)
+      .filter((s) => category === ALL_CATEGORIES || s.category === category)
       .sort((a, b) => a.endsAt.localeCompare(b.endsAt));
   });
 
   setStatus(status: SurveyStatus): void {
     this.status.set(status);
-  }
-
-  onCategoryChange(event: Event): void {
-    this.category.set((event.target as HTMLSelectElement).value);
   }
 }

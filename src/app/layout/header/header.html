@@ -1,5 +1,19 @@
 <header class="header container">
-  <a routerLink="/" class="logo" aria-label="Poll App Startseite">
-    <img src="images/logo_orange.png" alt="Poll App" />
-  </a>
+  @if (homeLink()) {
+    <a routerLink="/" class="logo" aria-label="Zur Startseite">
+      <ng-container [ngTemplateOutlet]="logo" />
+    </a>
+  } @else {
+    <div class="logo">
+      <ng-container [ngTemplateOutlet]="logo" />
+    </div>
+  }
+
+  <div class="header__actions">
+    <ng-content />
+  </div>
 </header>
+
+<ng-template #logo>
+  <img [src]="logoSrc()" alt="Poll App" />
+</ng-template>

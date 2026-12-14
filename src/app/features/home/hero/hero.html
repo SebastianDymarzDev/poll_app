@@ -5,10 +5,20 @@
       Create and share surveys in minutes – from team events to workplace culture. Collect opinions,
       engage your audience, and turn feedback into action.
     </p>
-    <button type="button" class="hero__button" (click)="newSurvey.emit()">New survey</button>
+    <button type="button" class="hero__button" (click)="newSurvey.emit()">
+      New survey
+      <svg class="hero__button-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 7v10M7 12h10" />
+      </svg>
+    </button>
   </div>
 
-  <div class="hero__illustration">
-    <img src="images/phone.png" alt="" />
+  <div class="hero__illustration" aria-hidden="true">
+    <img class="hero__phone" src="images/phone.png" alt="" />
+    <img class="hero__deco hero__deco--check" src="images/check.svg" alt="" />
+    <img class="hero__deco hero__deco--bubble" src="images/typing_bubble.svg" alt="" />
+    <img class="hero__deco hero__deco--question" src="images/questin_mark.svg" alt="" />
+    <img class="hero__deco hero__deco--star" src="images/star.svg" alt="" />
   </div>
 </section>

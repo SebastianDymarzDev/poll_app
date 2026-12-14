@@ -1,5 +1,5 @@
-<article class="card">
+<a class="card" [routerLink]="['/survey', survey().id]">
   <span class="card__category">{{ survey().category }}</span>
   <h4 class="card__title">{{ survey().title }}</h4>
   <span class="card__badge">{{ survey().endsAt | endsIn }}</span>
-</article>
+</a>

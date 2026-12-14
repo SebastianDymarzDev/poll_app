@@ -33,15 +33,7 @@
         </button>
       </div>
 
-      <label class="sort">
-        <span class="visually-hidden">Sort by categories</span>
-        <select class="sort__select" [value]="category()" (change)="onCategoryChange($event)">
-          <option [value]="all">Sort by categories</option>
-          @for (cat of categories(); track cat) {
-            <option [value]="cat">{{ cat }}</option>
-          }
-        </select>
-      </label>
+      <app-category-dropdown [categories]="categories()" [(value)]="category" />
     </div>
 
     @if (list().length) {

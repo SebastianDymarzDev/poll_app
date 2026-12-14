@@ -1,0 +1,38 @@
+<section class="results" [class.results--filled]="hasAnswers()">
+  <h2 class="results__title">Survey results <span class="results__live">LIVE</span></h2>
+
+  @if (hasAnswers()) {
+    <ol class="stats">
+      @for (q of stats(); track q.id; let i = $index) {
+        <li class="stat">
+          <h3 class="stat__question">
+            <span>{{ i + 1 }}.</span>
+            <span>{{ q.text }}</span>
+          </h3>
+
+          <ul class="bars">
+            @for (o of q.options; track o.id) {
+              <li class="bar" [attr.title]="o.text">
+                <span class="bar__letter">{{ o.letter }}</span>
+                <span
+                  class="bar__track"
+                  role="meter"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  [attr.aria-valuenow]="o.percent"
+                  [attr.aria-label]="o.text"
+                >
+                  <span class="bar__fill" [style.width.%]="o.percent"></span>
+                </span>
+                <span class="bar__percent">{{ o.percent }}%</span>
+              </li>
+            }
+          </ul>
+        </li>
+      }
+    </ol>
+  } @else {
+    <p class="results__text">Results will be shown here after participants complete the survey.</p>
+    <p class="results__empty">There are no answers yet.</p>
+  }
+</section>

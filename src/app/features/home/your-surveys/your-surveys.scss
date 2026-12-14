@@ -6,6 +6,7 @@ $gap: 20px;
   font-size: 56px; // Annahme
   color: var(--color-accent);
   text-align: center;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 
 .surveys__inner {
@@ -48,25 +49,15 @@ $gap: 20px;
   color: var(--color-text-dark);
   font-size: 16px;
   cursor: pointer;
+  transition: background-color 0.2s;
 
-  &--active {
-    background: var(--color-accent);
+  &:hover {
+    background: var(--color-accent-soft);
   }
-}
 
-.sort__select {
-  appearance: none;
-  padding: 4px 32px 4px 8px;
-  border: none;
-  background: transparent
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M0 0h14L7 8z' fill='white'/%3E%3C/svg%3E")
-    no-repeat right 8px center;
-  color: var(--color-text);
-  font-size: 18px;
-  cursor: pointer;
-
-  option {
-    color: var(--color-text-dark);
+  &--active,
+  &--active:hover {
+    background: var(--color-accent);
   }
 }
 
@@ -101,15 +92,6 @@ $gap: 20px;
 
 .empty {
   opacity: 0.7;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
 }
 
 @media (max-width: 1024px) {

@@ -1,0 +1,54 @@
+<article class="panel">
+  <span class="badge">{{ isActive() ? 'Published' : 'Ended' }}</span>
+
+  <div class="meta">
+    <span>Ends on {{ survey().endsAt | date: 'dd.MM.yyyy' }}</span>
+    <span>Category: {{ survey().category }}</span>
+  </div>
+
+  <h1 class="title">{{ survey().title }}</h1>
+
+  @if (survey().description) {
+    <p class="description">{{ survey().description }}</p>
+  }
+
+  <form class="questions" (submit)="$event.preventDefault(); submit()">
+    @for (q of survey().questions; track q.id; let i = $index) {
+      <fieldset class="question" [disabled]="!isActive()">
+        <legend class="question__title">
+          <span class="question__number">{{ i + 1 }}.</span>
+          <span>{{ q.text }}</span>
+        </legend>
+        @if (q.multiple) {
+          <p class="question__hint">More than one answers are possible.</p>
+        }
+
+        <ul class="options">
+          @for (o of q.options; track o.id; let j = $index) {
+            <li>
+              <label class="option">
+                <input
+                  class="option__box"
+                  [type]="q.multiple ? 'checkbox' : 'radio'"
+                  [name]="q.id"
+                  [checked]="isChecked(q.id, o.id)"
+                  (click)="toggle(q.id, o.id, q.multiple)"
+                />
+                <span class="option__letter">{{ letters[j] }}.</span>
+                <span>{{ o.text }}</span>
+              </label>
+            </li>
+          }
+        </ul>
+      </fieldset>
+    } @empty {
+      <p class="empty">This survey has no questions yet.</p>
+    }
+
+    @if (isActive()) {
+      <div class="actions">
+        <button type="submit" class="submit" [disabled]="!canSubmit()">Complete survey</button>
+      </div>
+    }
+  </form>
+</article>

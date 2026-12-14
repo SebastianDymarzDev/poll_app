@@ -1,15 +1,48 @@
+@font-face {
+  font-family: 'Nerko One';
+  src: url('/fonts/nerko-one-v17-latin-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mulish';
+  src: url('/fonts/mulish-v18-latin-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mulish';
+  src: url('/fonts/mulish-v18-latin-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --color-bg: #35263a;
   --color-surface: #423446;
+  --color-surface-hover: #4f4454;
   --color-card: #faf5fe;
+  --color-card-hover: #f4e9fb;
   --color-accent: #ffb770;
   --color-accent-soft: #ffcfa1;
   --color-chip-inactive: #fee9d4;
   --color-text: #ffffff;
   --color-text-dark: #35263a;
+  --color-text-darker: #221227;
+  --color-dropdown-hover: #493c4d;
+  --color-page-light: #ffffff;
+  --color-panel-light: #f3eff5;
+  --color-title-orange: #ee9236;
+  --color-button-disabled: #f7dfcd;
+  --color-bar-track: #ededed;
 
-  --font-display: 'DISPLAY_FONT_TBD', system-ui, sans-serif;
-  --font-body: 'BODY_FONT_TBD', system-ui, sans-serif;
+  --font-display: 'Nerko One', system-ui, sans-serif;
+  --font-body: 'Mulish', system-ui, sans-serif;
 
   --content-max-width: 1440px;
   --content-padding: 112px;
