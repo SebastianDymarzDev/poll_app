@@ -1,5 +1,5 @@
-<a class="card" [routerLink]="['/survey', survey().id]">
+<button type="button" class="card" aria-haspopup="dialog" (click)="dialog.open(survey().id)">
   <span class="card__category">{{ survey().category }}</span>
-  <h4 class="card__title">{{ survey().title }}</h4>
+  <span class="card__title">{{ survey().title }}</span>
   <span class="card__badge">{{ survey().endsAt | endsIn }}</span>
-</a>
+</button>

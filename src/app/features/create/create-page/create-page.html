@@ -1,5 +1,4 @@
-<!-- Header nur mobil sichtbar (wie in Figma) -->
-<app-header class="create-header" theme="light" [homeLink]="true" />
+<app-header class="create-header" theme="light" [homeLink]="true" (logoClick)="surveyDialog.close()" />
 <main class="page container">
   <form class="card" [formGroup]="form" (ngSubmit)="publish()">
     <div class="card__head">
@@ -14,7 +13,6 @@
     </div>
 
     <div class="panel">
-      <!-- Kopfdaten -->
       <div class="meta">
         <div class="meta__left">
           <div class="field">
@@ -35,7 +33,6 @@
             </button>
           </div>
 
-          <!-- mobil steht die Kategorie über dem Enddatum (column-reverse) -->
           <div class="meta__row">
             <div class="field field--date">
               <label class="label" for="survey-end">
@@ -86,25 +83,24 @@
         </div>
       </div>
 
-      <!-- Fragen -->
       <div class="questions" formArrayName="questions">
-        @for (q of questions.controls; track q; let qi = $index) {
-          <fieldset class="question" [formGroupName]="qi">
+        @for (question of questions.controls; track question; let questionIndex = $index) {
+          <fieldset class="question" [formGroupName]="questionIndex">
             <div class="question__head">
-              <label class="label" [for]="'q-' + qi">{{ qi + 1 }}. Question</label>
+              <label class="label" [for]="'question-' + questionIndex">{{ questionIndex + 1 }}. Question</label>
               <button
                 type="button"
                 class="icon-button"
-                [attr.aria-label]="qi === 0 ? 'Clear question 1' : 'Delete question ' + (qi + 1)"
-                (click)="deleteQuestion(qi)"
+                [attr.aria-label]="questionIndex === 0 ? 'Clear question 1' : 'Delete question ' + (questionIndex + 1)"
+                (click)="deleteQuestion(questionIndex)"
               >
                 <span class="icon icon--trash" aria-hidden="true"></span>
               </button>
             </div>
             <input
-              [id]="'q-' + qi"
+              [id]="'question-' + questionIndex"
               class="input input--small"
-              [class.input--invalid]="isInvalid(q.controls.text)"
+              [class.input--invalid]="isInvalid(question.controls.text)"
               formControlName="text"
               placeholder="Your question"
             />
@@ -118,20 +114,24 @@
             </div>
 
             <ol class="answers" formArrayName="answers">
-              @for (a of answersOf(qi).controls; track a; let ai = $index) {
+              @for (answer of answersOf(questionIndex).controls; track answer; let answerIndex = $index) {
                 <li class="answer">
-                  <label class="answer__letter" [for]="'q-' + qi + '-a-' + ai">{{ letters[ai] }}.</label>
+                  <label
+                    class="answer__letter"
+                    [for]="'question-' + questionIndex + '-answer-' + answerIndex"
+                    >{{ letters[answerIndex] }}.</label
+                  >
                   <input
-                    [id]="'q-' + qi + '-a-' + ai"
+                    [id]="'question-' + questionIndex + '-answer-' + answerIndex"
                     class="input"
-                    [class.input--invalid]="isInvalid(a)"
-                    [formControlName]="ai"
+                    [class.input--invalid]="isInvalid(answer)"
+                    [formControlName]="answerIndex"
                   />
                   <button
                     type="button"
                     class="icon-button"
-                    [attr.aria-label]="'Delete answer ' + letters[ai]"
-                    (click)="deleteAnswer(qi, ai)"
+                    [attr.aria-label]="'Delete answer ' + letters[answerIndex]"
+                    (click)="deleteAnswer(questionIndex, answerIndex)"
                   >
                     <span class="icon icon--trash" aria-hidden="true"></span>
                   </button>
@@ -139,14 +139,13 @@
               }
             </ol>
 
-            <button type="button" class="link-button" (click)="addAnswer(qi)">
+            <button type="button" class="link-button" (click)="addAnswer(questionIndex)">
               Add answer
               <span class="icon icon--plus" aria-hidden="true"></span>
             </button>
           </fieldset>
         }
 
-        <!-- landet als nächste Zelle im Raster: rechts neben Frage 1, sonst darunter -->
         <div class="questions__add">
           <button type="button" class="brown-button" (click)="addQuestion()">
             Add next question

@@ -1,5 +1,6 @@
 @use 'sass:list';
 @use 'sass:map';
+@use '../../../shared/styles/buttons';
 
 .hero {
   display: grid;
@@ -12,7 +13,7 @@
 
 .hero__title {
   font-family: var(--font-display);
-  font-size: 72px; // Annahme
+  font-size: 72px;
   line-height: 1.15;
   color: var(--color-accent);
 }
@@ -20,69 +21,34 @@
 .hero__text {
   max-width: 680px;
   margin-top: 40px;
-  font-size: 24px; // Annahme
+  font-size: 24px;
   line-height: 1.4;
 }
 
 .hero__button {
-  display: inline-flex;
-  align-items: center;
+  @include buttons.accent-button('.hero__button-icon');
   margin-top: 40px;
   padding: 12px 20px;
-  border: none;
-  border-radius: 8px;
-  background: var(--color-accent-soft);
   color: var(--color-text-dark);
-  font-weight: 700;
   font-size: 20px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s;
-
-  &:hover,
-  &:focus-visible {
-    background: var(--color-accent);
-
-    .hero__button-icon {
-      width: 24px;
-      margin-left: 12px;
-      opacity: 1;
-    }
-  }
 }
 
-// Plus-Icon: unsichtbar, fährt bei Hover rein
 .hero__button-icon {
-  width: 0;
-  height: 24px;
-  margin-left: 0;
-  opacity: 0;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  transition:
-    width 0.2s,
-    margin-left 0.2s,
-    opacity 0.2s;
+  @include buttons.hidden-icon;
+  @include buttons.outline-icon;
 }
 
-// ---------- Illustration ----------
-// Positionen in % der Illustrationsbreite, per Auge aus dem Figma-Screenshot geschätzt.
-// Jedes Element: Mittelpunkt (x, y) und Breite, Ruhe- und Hover-Zustand.
+$easing: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-$ease: cubic-bezier(0.34, 1.56, 0.64, 1); // leichtes Überschwingen
-
-// name: (x, y, breite, z-index) für Ruhe | Hover
-$deco: (
+// name: (x, y, width, z-index) for idle | hover, in % of the illustration width
+$decorations: (
   check: (rest: (71%, 72%, 14%, 0), hover: (84%, 78%, 20%, 2)),
   bubble: (rest: (22%, 37%, 26%, 2), hover: (15%, 31%, 32%, 2)),
   question: (rest: (77%, 16%, 17%, 2), hover: (74%, 12%, 19%, 2)),
   star: (rest: (12%, 88%, 18%, 2), hover: (10%, 86%, 19%, 2)),
 );
 
-// unterschiedliche Verzögerungen, damit die Teile nacheinander loslaufen
-$delay: (
+$delays: (
   check: 0s,
   bubble: 0.05s,
   question: 0.1s,
@@ -91,8 +57,8 @@ $delay: (
 
 .hero__illustration {
   position: relative;
-  width: 360px; // Annahme
-  aspect-ratio: 1; // phone.png ist quadratisch (520 x 520)
+  width: 360px;
+  aspect-ratio: 1;
 }
 
 .hero__phone {
@@ -117,39 +83,37 @@ $delay: (
   z-index: list.nth($values, 4);
 }
 
-@each $name, $states in $deco {
+@each $name, $states in $decorations {
   .hero__deco--#{$name} {
     @include place(map.get($states, rest));
   }
 }
 
-// Animation nur auf Geräten mit echtem Hover und ab Desktop-Breite.
-// Tablet/Mobile: statischer Ruhezustand, keine Interaktion.
 @media (hover: hover) and (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
-  $t: 0.5s;
+  $duration: 0.5s;
 
-  @each $name, $states in $deco {
-    $d: map.get($delay, $name);
+  @each $name, $states in $decorations {
+    $element-delay: map.get($delays, $name);
 
-    // Zurück in den Ruhezustand: Häkchen geht sofort hinter das Handy
+    // Back to idle: the check mark moves behind the phone immediately
     .hero__deco--#{$name} {
       transition:
-        left $t $ease $d,
-        top $t $ease $d,
-        width $t $ease $d,
-        rotate $t $ease $d,
-        z-index 0s $d;
+        left $duration $easing $element-delay,
+        top $duration $easing $element-delay,
+        width $duration $easing $element-delay,
+        rotate $duration $easing $element-delay,
+        z-index 0s $element-delay;
     }
 
-    // Hover: Häkchen kommt erst nach vorn, wenn es neben dem Handy ist
+    // Hover: the check mark only comes to the front once it is next to the phone
     .hero__illustration:hover .hero__deco--#{$name} {
       @include place(map.get($states, hover));
       transition:
-        left $t $ease $d,
-        top $t $ease $d,
-        width $t $ease $d,
-        rotate $t $ease $d,
-        z-index 0s ($d + $t * 0.4);
+        left $duration $easing $element-delay,
+        top $duration $easing $element-delay,
+        width $duration $easing $element-delay,
+        rotate $duration $easing $element-delay,
+        z-index 0s ($element-delay + $duration * 0.4);
     }
   }
 
@@ -176,8 +140,6 @@ $delay: (
   }
 }
 
-// ---------- Mobile (Figma Responsive) ----------
-// Reihenfolge: Titel, Illustration, Text, Button (mittig)
 @media (max-width: 768px) {
   .hero {
     gap: 24px;
@@ -185,14 +147,14 @@ $delay: (
     padding-bottom: 64px;
   }
 
-  // Inhalt auflösen, damit die Illustration zwischen Titel und Text rutschen kann
+  // Dissolve the wrapper so the illustration can be ordered between title and text
   .hero__content {
     display: contents;
   }
 
   .hero__title {
     order: 1;
-    font-size: 54px; // bricht wie in Figma in drei Zeilen um
+    font-size: 54px;
     line-height: 1.1;
   }
 
@@ -215,10 +177,7 @@ $delay: (
     font-size: 18px;
   }
 
-  // kein Hover auf dem Handy: Plus-Icon immer sichtbar
   .hero__button-icon {
-    width: 24px;
-    margin-left: 12px;
-    opacity: 1;
+    @include buttons.visible-icon;
   }
 }

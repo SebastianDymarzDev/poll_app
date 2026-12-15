@@ -1,10 +1,9 @@
 <article class="panel">
   <div class="panel__top">
     <span class="badge">{{ isActive() ? 'Published' : 'Ended' }}</span>
-    <!-- nur mobil sichtbar, ersetzt dort den Header-Button -->
-    <a routerLink="/" class="close" aria-label="Close survey">
+    <button type="button" class="close" aria-label="Close survey" (click)="closed.emit()">
       <span class="close__icon" aria-hidden="true"></span>
-    </a>
+    </button>
   </div>
 
   <div class="meta">
@@ -23,29 +22,29 @@
   }
 
   <form class="questions" (submit)="$event.preventDefault(); submit()">
-    @for (q of survey().questions; track q.id; let i = $index) {
+    @for (question of survey().questions; track question.id; let questionIndex = $index) {
       <fieldset class="question" [disabled]="!isActive()">
         <legend class="question__title">
-          <span class="question__number">{{ i + 1 }}.</span>
-          <span>{{ q.text }}</span>
+          <span class="question__number">{{ questionIndex + 1 }}.</span>
+          <span>{{ question.text }}</span>
         </legend>
-        @if (q.multiple) {
+        @if (question.multiple) {
           <p class="question__hint">More than one answers are possible.</p>
         }
 
         <ul class="options">
-          @for (o of q.options; track o.id; let j = $index) {
+          @for (option of question.options; track option.id; let optionIndex = $index) {
             <li>
               <label class="option">
                 <input
                   class="option__box"
-                  [type]="q.multiple ? 'checkbox' : 'radio'"
-                  [name]="q.id"
-                  [checked]="isChecked(q.id, o.id)"
-                  (click)="toggle(q.id, o.id, q.multiple)"
+                  [type]="question.multiple ? 'checkbox' : 'radio'"
+                  [name]="question.id"
+                  [checked]="isChecked(question.id, option.id)"
+                  (click)="toggle(question.id, option.id, question.multiple)"
                 />
-                <span class="option__letter">{{ letters[j] }}.</span>
-                <span>{{ o.text }}</span>
+                <span class="option__letter">{{ letters[optionIndex] }}.</span>
+                <span>{{ option.text }}</span>
               </label>
             </li>
           }

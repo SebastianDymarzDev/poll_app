@@ -1,19 +1,15 @@
 import { Routes } from '@angular/router';
 
+/** Lazy loaded routes. Unknown paths redirect to the home page. */
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./features/home/home/home').then((m) => m.Home),
-  },
-  {
-    path: 'survey/:id',
-    loadComponent: () =>
-      import('./features/survey/survey-page/survey-page').then((m) => m.SurveyPage),
+    loadComponent: () => import('./features/home/home/home').then((module) => module.Home),
   },
   {
     path: 'create',
     loadComponent: () =>
-      import('./features/create/create-page/create-page').then((m) => m.CreatePage),
+      import('./features/create/create-page/create-page').then((module) => module.CreatePage),
   },
   { path: '**', redirectTo: '' },
 ];

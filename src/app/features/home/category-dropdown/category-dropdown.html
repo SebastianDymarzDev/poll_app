@@ -25,16 +25,16 @@
         </button>
       </li>
     }
-    @for (cat of categories(); track cat) {
+    @for (category of categories(); track category) {
       <li>
         <button
           type="button"
           class="dropdown__option"
-          [class.dropdown__option--selected]="value() === cat"
-          [attr.aria-pressed]="value() === cat"
-          (click)="select(cat)"
+          [class.dropdown__option--selected]="value() === category"
+          [attr.aria-pressed]="value() === category"
+          (click)="select(category)"
         >
-          {{ cat }}
+          {{ category }}
         </button>
       </li>
     }

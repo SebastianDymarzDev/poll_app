@@ -16,28 +16,28 @@
 
   @if (hasAnswers()) {
     <ol class="stats">
-      @for (q of stats(); track q.id; let i = $index) {
+      @for (question of stats(); track question.id; let questionIndex = $index) {
         <li class="stat">
           <h3 class="stat__question">
-            <span>{{ i + 1 }}.</span>
-            <span>{{ q.text }}</span>
+            <span>{{ questionIndex + 1 }}.</span>
+            <span>{{ question.text }}</span>
           </h3>
 
           <ul class="bars">
-            @for (o of q.options; track o.id) {
-              <li class="bar" [attr.title]="o.text">
-                <span class="bar__letter">{{ o.letter }}</span>
+            @for (option of question.options; track option.id) {
+              <li class="bar" [attr.title]="option.text">
+                <span class="bar__letter">{{ option.letter }}</span>
                 <span
                   class="bar__track"
                   role="meter"
                   aria-valuemin="0"
                   aria-valuemax="100"
-                  [attr.aria-valuenow]="o.percent"
-                  [attr.aria-label]="o.text"
+                  [attr.aria-valuenow]="option.percent"
+                  [attr.aria-label]="option.text"
                 >
-                  <span class="bar__fill" [style.width.%]="o.percent"></span>
+                  <span class="bar__fill" [style.width.%]="option.percent"></span>
                 </span>
-                <span class="bar__percent">{{ o.percent }}%</span>
+                <span class="bar__percent">{{ option.percent }}%</span>
               </li>
             }
           </ul>

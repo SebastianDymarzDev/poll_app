@@ -1,7 +1,9 @@
 import { Component, ElementRef, computed, inject, input, model, signal } from '@angular/core';
 
+/** Value that represents all categories, i.e. no filter. */
 export const ALL_CATEGORIES = 'all';
 
+/** Dropdown to select a category. Closes on Escape and on clicks outside. */
 @Component({
   selector: 'app-category-dropdown',
   templateUrl: './category-dropdown.html',
@@ -14,15 +16,15 @@ export const ALL_CATEGORIES = 'all';
 export class CategoryDropdown {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  /** Kategorien ohne "All Surveys", die Option kommt automatisch dazu. */
+  /** Selectable categories, without the "all" option. */
   readonly categories = input.required<string[]>();
-  /** Gewählte Kategorie, ALL_CATEGORIES für alle. Zweiseitig bindbar mit [(value)]. */
+  /** Selected category, or `ALL_CATEGORIES`. */
   readonly value = model<string>(ALL_CATEGORIES);
-  /** Text auf dem Button. */
+  /** Button text while no category is shown. */
   readonly label = input('Sort by categories');
-  /** Erste Option für "alle", null blendet sie aus. */
+  /** Text of the "all" option, `null` hides it. */
   readonly allLabel = input<string | null>('All Surveys');
-  /** true: Button zeigt die gewählte Kategorie statt des Labels. */
+  /** Whether the button shows the selected category instead of the label. */
   readonly showSelected = input(false);
 
   readonly all = ALL_CATEGORIES;
@@ -34,19 +36,23 @@ export class CategoryDropdown {
       : this.label(),
   );
 
+  /** Opens or closes the menu. */
   toggle(): void {
-    this.open.update((o) => !o);
+    this.open.update((isOpen) => !isOpen);
   }
 
+  /** Closes the menu. */
   close(): void {
     this.open.set(false);
   }
 
+  /** Selects a category and closes the menu. */
   select(category: string): void {
     this.value.set(category);
     this.close();
   }
 
+  /** Closes the menu on clicks outside of the component. */
   onDocumentClick(event: MouseEvent): void {
     if (!this.host.nativeElement.contains(event.target as Node)) {
       this.close();

@@ -67,6 +67,10 @@ body {
   font-family: var(--font-body);
 }
 
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
 h1,
 h2,
 h3,

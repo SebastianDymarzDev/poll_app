@@ -1,6 +1,6 @@
 <header class="header container">
   @if (homeLink()) {
-    <a routerLink="/" class="logo" aria-label="Zur Startseite">
+    <a routerLink="/" class="logo" aria-label="Zur Startseite" (click)="logoClick.emit()">
       <ng-container [ngTemplateOutlet]="logo" />
     </a>
   } @else {

@@ -1,0 +1,52 @@
+/// Accent button whose icon slides in on hover.
+/// @param {String} $icon-selector - Selector of the icon inside the button
+/// @param {Number} $icon-size [24px] - Width of the visible icon
+@mixin accent-button($icon-selector, $icon-size: 24px) {
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-accent-soft);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-accent);
+
+    #{$icon-selector} {
+      @include visible-icon($icon-size);
+    }
+  }
+}
+
+/// Icon that is hidden until its button is hovered.
+/// @param {Number} $icon-size [24px] - Height of the icon
+@mixin hidden-icon($icon-size: 24px) {
+  width: 0;
+  height: $icon-size;
+  margin-left: 0;
+  opacity: 0;
+  transition:
+    width 0.2s,
+    margin-left 0.2s,
+    opacity 0.2s;
+}
+
+/// Shows an icon hidden by `hidden-icon`.
+/// @param {Number} $icon-size [24px] - Width of the icon
+@mixin visible-icon($icon-size: 24px) {
+  width: $icon-size;
+  margin-left: 12px;
+  opacity: 1;
+}
+
+/// Line style of the plus icon.
+@mixin outline-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}

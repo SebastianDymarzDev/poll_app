@@ -5,12 +5,14 @@
 .card {
   display: flex;
   flex-direction: column;
+  width: 100%;
   min-height: 310px;
   padding: 40px 40px 32px;
+  border: none;
   border-radius: 4px 64px 4px 4px;
   background: var(--color-card);
   color: var(--color-text-dark);
-  text-decoration: none;
+  text-align: left;
   cursor: pointer;
   transition: background-color 0.2s;
 

@@ -3,3 +3,7 @@
   <app-hero />
   <app-your-surveys />
 </main>
+
+@if (dialog.surveyId(); as surveyId) {
+  <app-survey-dialog [surveyId]="surveyId" (closed)="dialog.close()" />
+}

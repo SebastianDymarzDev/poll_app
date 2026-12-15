@@ -3,10 +3,10 @@
 }
 
 .results {
-  padding-top: 180px; // ohne Ergebnisse: auf Höhe des Titels links (Annahme)
+  padding-top: 180px;
 
   &--filled {
-    padding-top: 100px; // mit Ergebnissen beginnt die Spalte weiter oben
+    padding-top: 100px;
   }
 }
 
@@ -37,8 +37,6 @@
   text-align: center;
   color: var(--color-text-darker);
 }
-
-// ---------- Ergebnisse ----------
 
 .stats {
   display: grid;
@@ -99,7 +97,6 @@
   color: var(--color-title-orange);
 }
 
-// Ein-/Ausklappen, nur mobil sichtbar
 .toggle {
   display: none;
   align-items: center;
@@ -139,9 +136,7 @@
   .stats {
     max-width: none;
   }
-}
 
-@media (max-width: 1024px) {
   .toggle {
     display: inline-flex;
   }

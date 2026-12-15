@@ -1,0 +1,53 @@
+@use '../../../shared/styles/buttons';
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-page-light);
+  color: var(--color-text-dark);
+}
+
+.create-button {
+  @include buttons.accent-button('.create-button__icon');
+  padding: 12px 16px;
+  color: var(--color-text-darker);
+  font-size: 18px;
+}
+
+.create-button__icon {
+  @include buttons.hidden-icon;
+  @include buttons.outline-icon;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 700px) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  padding-bottom: 40px;
+}
+
+@media (max-width: 1024px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .create-button {
+    display: none;
+  }
+
+  .page {
+    gap: 32px;
+  }
+}

@@ -1,54 +1,69 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { Survey, SurveyAnswers, getSurveyStatus } from '../../../core/models/survey.model';
+import { LETTERS } from '../../../shared/constants/letters';
 
-const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-
+/** Displays a survey and collects the answers. */
 @Component({
   selector: 'app-survey-form',
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe],
   templateUrl: './survey-form.html',
   styleUrl: './survey-form.scss',
 })
 export class SurveyForm {
   readonly survey = input.required<Survey>();
+  /** Emits the selected answers on submit. */
   readonly submitted = output<SurveyAnswers>();
+  /** Emits when the close button is clicked, which is only visible on mobile. */
+  readonly closed = output<void>();
 
   readonly letters = LETTERS;
   readonly answers = signal<SurveyAnswers>({});
 
   readonly isActive = computed(() => getSurveyStatus(this.survey()) === 'active');
 
-  /** Absenden erst, wenn jede Frage mindestens eine Antwort hat. */
+  /** Whether the survey is active and every question has at least one answer. */
   readonly canSubmit = computed(() => {
     const answers = this.answers();
     return (
       this.isActive() &&
       this.survey().questions.length > 0 &&
-      this.survey().questions.every((q) => (answers[q.id] ?? []).length > 0)
+      this.survey().questions.every((question) => (answers[question.id] ?? []).length > 0)
     );
   });
 
+  /**
+   * Checks whether an option is selected.
+   *
+   * @returns `true` if the option is part of the current answers.
+   */
   isChecked(questionId: string, optionId: string): boolean {
     return (this.answers()[questionId] ?? []).includes(optionId);
   }
 
+  /**
+   * Selects or deselects an option.
+   *
+   * @param questionId Id of the question.
+   * @param optionId Id of the clicked option.
+   * @param multiple Whether the question allows several options. If not, the previous selection is replaced.
+   */
   toggle(questionId: string, optionId: string, multiple: boolean): void {
-    this.answers.update((all) => {
-      const current = all[questionId] ?? [];
-      let next: string[];
+    this.answers.update((allAnswers) => {
+      const currentSelection = allAnswers[questionId] ?? [];
+      let nextSelection: string[];
       if (multiple) {
-        next = current.includes(optionId)
-          ? current.filter((id) => id !== optionId)
-          : [...current, optionId];
+        nextSelection = currentSelection.includes(optionId)
+          ? currentSelection.filter((selectedId) => selectedId !== optionId)
+          : [...currentSelection, optionId];
       } else {
-        next = current.includes(optionId) ? [] : [optionId];
+        nextSelection = currentSelection.includes(optionId) ? [] : [optionId];
       }
-      return { ...all, [questionId]: next };
+      return { ...allAnswers, [questionId]: nextSelection };
     });
   }
 
+  /** Emits the answers and resets the form. */
   submit(): void {
     if (!this.canSubmit()) return;
     this.submitted.emit(this.answers());

@@ -1,5 +1,5 @@
-<a class="item" [routerLink]="['/survey', survey().id]">
+<button type="button" class="item" aria-haspopup="dialog" (click)="dialog.open(survey().id)">
   <span class="item__category">{{ survey().category }}</span>
-  <h4 class="item__title">{{ survey().title }}</h4>
+  <span class="item__title">{{ survey().title }}</span>
   <span class="item__badge">{{ survey().endsAt | endsIn }}</span>
-</a>
+</button>

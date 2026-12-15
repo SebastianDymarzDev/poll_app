@@ -1,48 +1,66 @@
 import { Survey, SurveyQuestion } from '../models/survey.model';
 
+/**
+ * Calculates a date relative to now.
+ *
+ * @param days Number of days, negative for dates in the past.
+ * @returns The date as ISO string.
+ */
 function daysFromNow(days: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
-  return d.toISOString();
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date.toISOString();
 }
 
-/** Baut Optionen A, B, C ... aus einer Textliste. */
+/**
+ * Builds a question and generates the option ids from its id.
+ *
+ * @param id Unique question id within the survey.
+ * @param text Question text.
+ * @param multiple Whether several options can be selected.
+ * @param options Option texts in display order.
+ * @returns The question including its options.
+ */
 function question(id: string, text: string, multiple: boolean, options: string[]): SurveyQuestion {
   return {
     id,
     text,
     multiple,
-    options: options.map((o, i) => ({ id: `${id}-${i}`, text: o })),
+    options: options.map((optionText, optionIndex) => ({
+      id: `${id}-answer-${optionIndex}`,
+      text: optionText,
+    })),
   };
 }
 
 const TEAM_EVENT_QUESTIONS: SurveyQuestion[] = [
-  question('q1', 'Which date would work best for you?', true, [
+  question('question-1', 'Which date would work best for you?', true, [
     '19.09.2025, Friday',
     '10.10.2025, Friday',
     '11.10.2025, Saturday',
     '31.10.2025, Friday',
   ]),
-  question('q2', 'Choose the activities you prefer', true, [
+  question('question-2', 'Choose the activities you prefer', true, [
     'Outdoor adventure like kayaking',
     'Office Costume Party',
     'Bowling, mini-golf, volleyball',
     'Beach party, Music & cocktails',
     'Escape room',
   ]),
-  question("q3", "What's most important to you in a team event?", false, [
+  question('question-3', "What's most important to you in a team event?", false, [
     'Team bonding',
     'Food and drinks',
     'Trying something new',
     'Keeping it low-key and stress-free',
   ]),
-  question('q4', 'How long would you prefer the event to last?', false, [
+  question('question-4', 'How long would you prefer the event to last?', false, [
     'Half a day',
     'Full day',
     'Evening only',
   ]),
 ];
 
+/** Sample data, used until a backend is connected. */
 export const MOCK_SURVEYS: Survey[] = [
   {
     id: '1',
