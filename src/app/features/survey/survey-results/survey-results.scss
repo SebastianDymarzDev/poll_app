@@ -99,6 +99,33 @@
   color: var(--color-title-orange);
 }
 
+// Ein-/Ausklappen, nur mobil sichtbar
+.toggle {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text-darker);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toggle__arrow {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid currentColor;
+  transition: rotate 0.2s;
+
+  .toggle--open & {
+    rotate: 180deg;
+  }
+}
+
 @media (max-width: 1024px) {
   .results,
   .results--filled {
@@ -111,5 +138,19 @@
 
   .stats {
     max-width: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .toggle {
+    display: inline-flex;
+  }
+
+  .results__title {
+    margin-top: 24px;
+  }
+
+  .results--closed .results__content {
+    display: none;
   }
 }

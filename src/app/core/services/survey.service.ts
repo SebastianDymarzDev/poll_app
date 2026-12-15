@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { Survey, SurveyAnswers, SurveyResponse } from '../models/survey.model';
+import { Survey, SurveyAnswers, SurveyDraft, SurveyResponse } from '../models/survey.model';
 import { MOCK_SURVEYS } from '../data/mock-surveys';
 
 @Injectable({ providedIn: 'root' })
@@ -34,6 +34,26 @@ export class SurveyService {
 
   responsesFor(surveyId: string): SurveyResponse[] {
     return this._responses().filter((r) => r.surveyId === surveyId);
+  }
+
+  /** Legt eine neue Umfrage an und gibt sie zurück. Später: insert in Supabase-Tabelle surveys. */
+  async createSurvey(draft: SurveyDraft): Promise<Survey> {
+    const id = crypto.randomUUID();
+    const survey: Survey = {
+      id,
+      title: draft.title,
+      category: draft.category,
+      endsAt: draft.endsAt,
+      description: draft.description,
+      questions: draft.questions.map((q, qi) => ({
+        id: `q${qi + 1}`,
+        text: q.text,
+        multiple: q.multiple,
+        options: q.answers.map((text, ai) => ({ id: `q${qi + 1}-${ai}`, text })),
+      })),
+    };
+    this._surveys.update((list) => [survey, ...list]);
+    return survey;
   }
 
   /** Speichert eine Teilnahme. Später: insert in Supabase-Tabelle responses. */

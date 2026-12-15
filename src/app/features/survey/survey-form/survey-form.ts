@@ -1,12 +1,13 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { Survey, SurveyAnswers, getSurveyStatus } from '../../../core/models/survey.model';
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 @Component({
   selector: 'app-survey-form',
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink],
   templateUrl: './survey-form.html',
   styleUrl: './survey-form.scss',
 })

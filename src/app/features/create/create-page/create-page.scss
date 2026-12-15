@@ -1,0 +1,602 @@
+// Maße aus dem Figma-Screenshot (Frame ca. 830px breit) auf 1440px hochgerechnet, Faktor ca. 1,7.
+
+// ---------- Icons als Maske, Farbe = currentColor ----------
+$icon-trash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9zm4 2v8h1.5v-8H10zm3.5 0v8H15v-8h-1.5z'/%3E%3C/svg%3E");
+$icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7v10M7 12h10'/%3E%3C/svg%3E");
+$icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+$icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6'/%3E%3C/svg%3E");
+
+.icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  mask: no-repeat center / contain;
+  flex-shrink: 0;
+
+  &--trash {
+    mask-image: $icon-trash;
+  }
+
+  &--plus {
+    mask-image: $icon-plus;
+  }
+
+  &--close {
+    mask-image: $icon-close;
+  }
+
+  &--check {
+    mask-image: $icon-check;
+  }
+}
+
+// ---------- Seite und Karte ----------
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-page-light);
+}
+
+// Desktop: kein Header (wie im Figma-Frame), mobil schon
+.create-header {
+  display: none;
+}
+
+.page {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.card {
+  max-width: 1170px;
+  margin-inline: auto;
+  padding: 40px 56px 40px;
+  border-radius: 0 104px 0 0;
+  background: var(--color-create-card);
+  color: var(--color-text);
+}
+
+.card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px 12px 4px 4px;
+  background: var(--color-accent-soft);
+  color: var(--color-text-dark);
+  font-size: 15px;
+}
+
+.title {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 400;
+  color: var(--color-title-orange);
+}
+
+.panel {
+  margin-top: 32px;
+  padding: 40px 56px 48px 32px;
+  border-radius: 0 72px 0 0;
+  background: var(--color-create-panel);
+}
+
+.card__foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+// ---------- Buttons ----------
+
+.brown-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-button-brown);
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-button-brown-hover);
+  }
+}
+
+.publish {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-accent-soft);
+  color: var(--color-text-darker);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-accent);
+
+    .publish__icon {
+      width: 22px;
+      margin-left: 12px;
+      opacity: 1;
+    }
+  }
+}
+
+// Häkchen: unsichtbar, fährt bei Hover rein (wie das Plus bei "New survey")
+.publish__icon {
+  width: 0;
+  height: 22px;
+  margin-left: 0;
+  opacity: 0;
+  transition:
+    width 0.2s,
+    margin-left 0.2s,
+    opacity 0.2s;
+}
+
+.icon-button {
+  display: inline-flex;
+  padding: 4px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-accent-soft);
+    color: var(--color-text-dark);
+  }
+}
+
+.link-button {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 0 38px;
+  padding: 0 0 2px;
+  border: none;
+  border-bottom: 1.5px solid currentColor;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-accent);
+  }
+}
+
+// ---------- Felder ----------
+
+.label {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.label__optional {
+  font-weight: 400;
+}
+
+// Label, Feld und Mülleimer als Raster: Desktop Mülleimer rechts neben dem Feld,
+// mobil rechts neben dem Label (siehe Media Query unten)
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'label .'
+    'input trash';
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+
+  > .label {
+    grid-area: label;
+  }
+
+  > .input {
+    grid-area: input;
+  }
+
+  > .icon-button {
+    grid-area: trash;
+  }
+
+  &--top > .icon-button {
+    align-self: start;
+  }
+
+  &--date {
+    grid-template-columns: minmax(0, 220px) auto;
+  }
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 6px 12px;
+  border: 2px solid transparent;
+  border-radius: 4px 14px 4px 4px; // oben rechts gerundet wie im Design
+  background: #ffffff;
+  color: var(--color-text-dark);
+  font: inherit;
+  font-size: 15px;
+
+  &:focus {
+    outline: none;
+    background: var(--color-chip-inactive);
+  }
+
+  &--invalid {
+    border-color: var(--color-error);
+  }
+
+  &--small {
+    height: 34px;
+    font-size: 14px;
+  }
+
+  &--textarea {
+    height: 108px;
+    resize: vertical;
+  }
+}
+
+// ---------- Kopfdaten ----------
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 56px;
+}
+
+.meta__left {
+  display: grid;
+  gap: 12px;
+}
+
+.meta__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 32px;
+}
+
+.category {
+  --dropdown-hover-bg: #55475a;
+  flex-shrink: 0; // "Choose category" nicht umbrechen
+  padding-bottom: 2px;
+  border-radius: 8px;
+
+  &--invalid {
+    outline: 2px solid var(--color-error);
+  }
+}
+
+// ---------- Fragen ----------
+
+.questions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 56px;
+  margin-top: 56px;
+}
+
+.question {
+  display: grid;
+  align-content: start; // Zeilen nicht strecken, wenn die Nachbarfrage höher ist
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.question__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 4px;
+}
+
+.answers__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.multiple {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.multiple__box {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  border: 1.5px solid var(--color-text);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  .multiple:hover &:not(:checked),
+  &:focus-visible:not(:checked) {
+    background: #b4907e;
+  }
+
+  &:checked {
+    background: var(--color-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2335263a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+    border-color: var(--color-accent);
+  }
+}
+
+.answers {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.answer {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  grid-template-areas: 'letter input trash';
+  align-items: center;
+  gap: 4px;
+
+  > .answer__letter {
+    grid-area: letter;
+  }
+
+  > .input {
+    grid-area: input;
+  }
+
+  > .icon-button {
+    grid-area: trash;
+  }
+}
+
+.answer__letter {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.questions__add {
+  align-self: start;
+}
+
+.error {
+  font-size: 14px;
+  color: var(--color-error);
+}
+
+// ---------- Overlay ----------
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.25);
+  animation: fade-in 0.3s ease-out;
+}
+
+.toast {
+  position: absolute;
+  right: max(24px, calc((100vw - 1170px) / 2)); // bündig mit der rechten Kante der Karte
+  bottom: 48px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  max-width: 380px;
+  padding: 20px 36px 20px 28px;
+  border-radius: 0 56px 0 0; // nur oben rechts stark gerundet
+  background: var(--color-chip-inactive);
+  color: var(--color-text-dark);
+  animation: slide-in 0.4s ease-out;
+}
+
+.toast__text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.toast__close {
+  display: inline-flex;
+  padding: 4px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-dark);
+  cursor: pointer;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+// fährt von rechts rein
+@keyframes slide-in {
+  from {
+    translate: 100vw 0;
+  }
+}
+
+// ---------- Responsiv ----------
+
+@media (max-width: 900px) {
+  .meta,
+  .questions {
+    grid-template-columns: 1fr;
+  }
+
+  .meta__row {
+    flex-wrap: wrap;
+  }
+}
+
+// ---------- Mobile (Figma Responsive) ----------
+@media (max-width: 768px) {
+  .create-header {
+    display: block;
+  }
+
+  // Karte ohne weißen Rand links und rechts
+  .page {
+    padding: 0;
+  }
+
+  .card {
+    padding: 24px 16px 32px;
+    border-radius: 0 56px 0 0;
+  }
+
+  .card__head {
+    align-items: flex-start;
+  }
+
+  .title {
+    font-size: 48px;
+    line-height: 1.1;
+  }
+
+  // Cancel wird zum X-Button (abgerundetes Rechteck)
+  .cancel {
+    width: 36px;
+    height: 32px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 8px;
+  }
+
+  .cancel__text {
+    display: none;
+  }
+
+  .panel {
+    margin-top: 24px;
+    padding: 24px 16px 32px;
+    border-radius: 0 40px 0 0;
+  }
+
+  // Mülleimer neben dem Label, Feld darunter in voller Breite
+  .field,
+  .field--date {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'label trash'
+      'input input';
+  }
+
+  .meta {
+    gap: 16px;
+  }
+
+  .meta__left {
+    gap: 16px;
+  }
+
+  // Kategorie über dem Enddatum
+  .meta__row {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .category {
+    align-self: flex-start;
+    margin-left: -12px; // Text bündig mit den Labels
+  }
+
+  .questions {
+    gap: 32px;
+    margin-top: 32px;
+  }
+
+  .answers__head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .answer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'letter trash'
+      'input input';
+  }
+
+  .link-button {
+    margin-left: 0;
+  }
+
+  .questions__add {
+    justify-self: center;
+  }
+
+  .card__foot {
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  // mobil ohne Hover: Häkchen immer sichtbar, Button orange (wie in Figma)
+  .publish {
+    background: var(--color-accent);
+  }
+
+  .publish__icon {
+    width: 22px;
+    margin-left: 12px;
+    opacity: 1;
+  }
+
+  .toast {
+    right: 16px;
+    left: 16px;
+    max-width: none;
+  }
+}

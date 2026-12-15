@@ -1,3 +1,7 @@
+// Icons als Maske, Farbe = currentColor
+$icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+$icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6'/%3E%3C/svg%3E");
+
 // Maße aus dem Figma-Screenshot (1017px breit) auf 1440px hochgerechnet, Faktor ca. 1,4
 
 :host {
@@ -83,13 +87,26 @@
   grid-template-columns: auto auto 1fr;
   align-items: start;
   gap: 8px;
+  // Innenabstand für die Hover-Fläche, mit negativem Rand bleibt der Text an seiner Stelle
+  margin-inline: -8px;
+  padding: 2px 8px;
+  border-radius: 2px;
   font-size: 15px;
   line-height: 1.3;
   cursor: pointer;
+  transition: background-color 0.15s;
+
+  // nur auf Geräten mit Maus (Desktop)
+  @media (hover: hover) {
+    &:hover {
+      background: #f8e2d3;
+    }
+  }
 
   fieldset:disabled & {
     cursor: default;
     opacity: 0.6;
+    background: none;
   }
 }
 
@@ -153,18 +170,89 @@
   grid-column: 1 / -1;
 }
 
-@media (max-width: 640px) {
+.panel__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close {
+  display: none; // nur mobil
+  width: 36px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--color-accent-soft);
+  color: var(--color-text-dark);
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-accent);
+  }
+}
+
+.close__icon {
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  mask: $icon-close no-repeat center / contain;
+}
+
+.submit__short,
+.submit__icon {
+  display: none; // nur mobil
+}
+
+.submit__icon {
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  mask: $icon-check no-repeat center / contain;
+}
+
+// ---------- Mobile (Figma Responsive) ----------
+@media (max-width: 768px) {
   .panel {
-    padding: 24px;
+    padding: 24px 20px;
     border-radius: 0 48px 0 0;
+  }
+
+  .close {
+    display: inline-flex;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .description {
+    font-size: 15px;
   }
 
   .questions {
     grid-template-columns: 1fr;
+    gap: 32px;
   }
 
   .meta {
-    flex-direction: column;
-    gap: 4px;
+    font-size: 12px;
+  }
+
+  .submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--color-accent);
+  }
+
+  .submit__long {
+    display: none;
+  }
+
+  .submit__short,
+  .submit__icon {
+    display: inline-block;
   }
 }

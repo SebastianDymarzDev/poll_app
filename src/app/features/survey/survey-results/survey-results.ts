@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { Survey, SurveyResponse } from '../../../core/models/survey.model';
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -26,6 +26,8 @@ export class SurveyResults {
   readonly responses = input.required<SurveyResponse[]>();
 
   readonly hasAnswers = computed(() => this.responses().length > 0);
+  /** Nur mobil schaltbar (Button ist auf Desktop ausgeblendet). */
+  readonly open = signal(true);
 
   /**
    * Prozent je Option = Stimmen für die Option / alle Stimmen der Frage.

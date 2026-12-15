@@ -1,4 +1,17 @@
-<section class="results" [class.results--filled]="hasAnswers()">
+<section class="results" [class.results--filled]="hasAnswers()" [class.results--closed]="!open()">
+  <button
+    type="button"
+    class="toggle"
+    [class.toggle--open]="open()"
+    [attr.aria-expanded]="open()"
+    aria-controls="survey-results-content"
+    (click)="open.set(!open())"
+  >
+    {{ open() ? 'Close results' : 'Show results' }}
+    <span class="toggle__arrow" aria-hidden="true"></span>
+  </button>
+
+  <div class="results__content" id="survey-results-content">
   <h2 class="results__title">Survey results <span class="results__live">LIVE</span></h2>
 
   @if (hasAnswers()) {
@@ -35,4 +48,5 @@
     <p class="results__text">Results will be shown here after participants complete the survey.</p>
     <p class="results__empty">There are no answers yet.</p>
   }
+  </div>
 </section>

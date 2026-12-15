@@ -1,8 +1,18 @@
 <article class="panel">
-  <span class="badge">{{ isActive() ? 'Published' : 'Ended' }}</span>
+  <div class="panel__top">
+    <span class="badge">{{ isActive() ? 'Published' : 'Ended' }}</span>
+    <!-- nur mobil sichtbar, ersetzt dort den Header-Button -->
+    <a routerLink="/" class="close" aria-label="Close survey">
+      <span class="close__icon" aria-hidden="true"></span>
+    </a>
+  </div>
 
   <div class="meta">
-    <span>Ends on {{ survey().endsAt | date: 'dd.MM.yyyy' }}</span>
+    @if (survey().endsAt) {
+      <span>Ends on {{ survey().endsAt | date: 'dd.MM.yyyy' }}</span>
+    } @else {
+      <span>No end date</span>
+    }
     <span>Category: {{ survey().category }}</span>
   </div>
 
@@ -47,7 +57,11 @@
 
     @if (isActive()) {
       <div class="actions">
-        <button type="submit" class="submit" [disabled]="!canSubmit()">Complete survey</button>
+        <button type="submit" class="submit" [disabled]="!canSubmit()">
+          <span class="submit__long">Complete survey</span>
+          <span class="submit__short">Complete</span>
+          <span class="submit__icon" aria-hidden="true"></span>
+        </button>
       </div>
     }
   </form>

@@ -47,3 +47,14 @@
   color: var(--color-text-dark);
   font-size: 13px;
 }
+
+@media (max-width: 768px) {
+  .item {
+    min-height: 120px;
+    padding: 20px 20px 52px; // Platz für das Badge unten rechts
+  }
+
+  .item__title {
+    font-size: 20px;
+  }
+}

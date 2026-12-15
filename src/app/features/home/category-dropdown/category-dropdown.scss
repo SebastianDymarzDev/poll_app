@@ -20,7 +20,7 @@
   &:hover,
   &:focus-visible,
   &--open {
-    background: var(--color-dropdown-hover);
+    background: var(--dropdown-hover-bg, var(--color-dropdown-hover));
 
     .dropdown__arrow {
       border-top-color: var(--color-accent);

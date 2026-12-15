@@ -6,23 +6,25 @@
   aria-controls="category-dropdown-menu"
   (click)="toggle()"
 >
-  Sort by categories
+  {{ buttonText() }}
   <span class="dropdown__arrow" aria-hidden="true"></span>
 </button>
 
 @if (open()) {
   <ul class="dropdown__menu" id="category-dropdown-menu">
-    <li>
-      <button
-        type="button"
-        class="dropdown__option"
-        [class.dropdown__option--selected]="value() === all"
-        [attr.aria-pressed]="value() === all"
-        (click)="select(all)"
-      >
-        All Surveys
-      </button>
-    </li>
+    @if (allLabel(); as allText) {
+      <li>
+        <button
+          type="button"
+          class="dropdown__option"
+          [class.dropdown__option--selected]="value() === all"
+          [attr.aria-pressed]="value() === all"
+          (click)="select(all)"
+        >
+          {{ allText }}
+        </button>
+      </li>
+    }
     @for (cat of categories(); track cat) {
       <li>
         <button

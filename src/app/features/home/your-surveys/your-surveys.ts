@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { SurveyService } from '../../../core/services/survey.service';
-import { SurveyStatus, getSurveyStatus } from '../../../core/models/survey.model';
+import { SurveyStatus, compareByEndsAt, getSurveyStatus } from '../../../core/models/survey.model';
 import { EndingSoonCard } from '../ending-soon-card/ending-soon-card';
 import { SurveyListItem } from '../survey-list-item/survey-list-item';
 import { ALL_CATEGORIES, CategoryDropdown } from '../category-dropdown/category-dropdown';
@@ -24,8 +24,8 @@ export class YourSurveys {
 
   readonly endingSoon = computed(() =>
     this.surveys()
-      .filter((s) => getSurveyStatus(s) === 'active')
-      .sort((a, b) => a.endsAt.localeCompare(b.endsAt))
+      .filter((s) => s.endsAt && getSurveyStatus(s) === 'active')
+      .sort(compareByEndsAt)
       .slice(0, 3),
   );
 
@@ -35,7 +35,7 @@ export class YourSurveys {
     return this.surveys()
       .filter((s) => getSurveyStatus(s) === status)
       .filter((s) => category === ALL_CATEGORIES || s.category === category)
-      .sort((a, b) => a.endsAt.localeCompare(b.endsAt));
+      .sort(compareByEndsAt);
   });
 
   setStatus(status: SurveyStatus): void {

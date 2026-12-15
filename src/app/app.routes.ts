@@ -10,5 +10,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/survey/survey-page/survey-page').then((m) => m.SurveyPage),
   },
+  {
+    path: 'create',
+    loadComponent: () =>
+      import('./features/create/create-page/create-page').then((m) => m.CreatePage),
+  },
   { path: '**', redirectTo: '' },
 ];

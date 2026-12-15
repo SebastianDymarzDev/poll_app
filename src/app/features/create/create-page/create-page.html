@@ -1,0 +1,180 @@
+<!-- Header nur mobil sichtbar (wie in Figma) -->
+<app-header class="create-header" theme="light" [homeLink]="true" />
+<main class="page container">
+  <form class="card" [formGroup]="form" (ngSubmit)="publish()">
+    <div class="card__head">
+      <div class="card__heading">
+        <span class="badge">Draft</span>
+        <h1 class="title">Create new survey</h1>
+      </div>
+      <button type="button" class="brown-button cancel" aria-label="Cancel" (click)="cancel()">
+        <span class="cancel__text">Cancel</span>
+        <span class="icon icon--close" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="panel">
+      <!-- Kopfdaten -->
+      <div class="meta">
+        <div class="meta__left">
+          <div class="field">
+            <label class="label" for="survey-title">Survey name</label>
+            <input
+              id="survey-title"
+              class="input"
+              [class.input--invalid]="isInvalid(form.controls.title)"
+              formControlName="title"
+            />
+            <button
+              type="button"
+              class="icon-button"
+              aria-label="Clear survey name"
+              (click)="clear(form.controls.title)"
+            >
+              <span class="icon icon--trash" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- mobil steht die Kategorie über dem Enddatum (column-reverse) -->
+          <div class="meta__row">
+            <div class="field field--date">
+              <label class="label" for="survey-end">
+                Set end date <span class="label__optional">(optional)</span>
+              </label>
+              <input id="survey-end" class="input" type="date" formControlName="endsAt" />
+              <button
+                type="button"
+                class="icon-button"
+                aria-label="Clear end date"
+                (click)="clear(form.controls.endsAt)"
+              >
+                <span class="icon icon--trash" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="category" [class.category--invalid]="isInvalid(form.controls.category)">
+              <app-category-dropdown
+                label="Choose category"
+                [allLabel]="null"
+                [showSelected]="true"
+                [categories]="categories"
+                [value]="form.controls.category.value"
+                (valueChange)="setCategory($event)"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="field field--top">
+          <label class="label" for="survey-description">
+            Describing text <span class="label__optional">(optional)</span>
+          </label>
+          <textarea
+            id="survey-description"
+            class="input input--textarea"
+            rows="4"
+            formControlName="description"
+          ></textarea>
+          <button
+            type="button"
+            class="icon-button"
+            aria-label="Clear describing text"
+            (click)="clear(form.controls.description)"
+          >
+            <span class="icon icon--trash" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Fragen -->
+      <div class="questions" formArrayName="questions">
+        @for (q of questions.controls; track q; let qi = $index) {
+          <fieldset class="question" [formGroupName]="qi">
+            <div class="question__head">
+              <label class="label" [for]="'q-' + qi">{{ qi + 1 }}. Question</label>
+              <button
+                type="button"
+                class="icon-button"
+                [attr.aria-label]="qi === 0 ? 'Clear question 1' : 'Delete question ' + (qi + 1)"
+                (click)="deleteQuestion(qi)"
+              >
+                <span class="icon icon--trash" aria-hidden="true"></span>
+              </button>
+            </div>
+            <input
+              [id]="'q-' + qi"
+              class="input input--small"
+              [class.input--invalid]="isInvalid(q.controls.text)"
+              formControlName="text"
+              placeholder="Your question"
+            />
+
+            <div class="answers__head">
+              <span class="label">Answers</span>
+              <label class="multiple">
+                <input type="checkbox" class="multiple__box" formControlName="multiple" />
+                Allow multiple answers.
+              </label>
+            </div>
+
+            <ol class="answers" formArrayName="answers">
+              @for (a of answersOf(qi).controls; track a; let ai = $index) {
+                <li class="answer">
+                  <label class="answer__letter" [for]="'q-' + qi + '-a-' + ai">{{ letters[ai] }}.</label>
+                  <input
+                    [id]="'q-' + qi + '-a-' + ai"
+                    class="input"
+                    [class.input--invalid]="isInvalid(a)"
+                    [formControlName]="ai"
+                  />
+                  <button
+                    type="button"
+                    class="icon-button"
+                    [attr.aria-label]="'Delete answer ' + letters[ai]"
+                    (click)="deleteAnswer(qi, ai)"
+                  >
+                    <span class="icon icon--trash" aria-hidden="true"></span>
+                  </button>
+                </li>
+              }
+            </ol>
+
+            <button type="button" class="link-button" (click)="addAnswer(qi)">
+              Add answer
+              <span class="icon icon--plus" aria-hidden="true"></span>
+            </button>
+          </fieldset>
+        }
+
+        <!-- landet als nächste Zelle im Raster: rechts neben Frage 1, sonst darunter -->
+        <div class="questions__add">
+          <button type="button" class="brown-button" (click)="addQuestion()">
+            Add next question
+            <span class="icon icon--plus" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card__foot">
+      @if (form.invalid && form.touched) {
+        <p class="error" role="alert">Please fill in the survey name, category, every question and answer.</p>
+      }
+      <button type="submit" class="publish">
+        Publish
+        <span class="icon icon--check publish__icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </form>
+</main>
+
+@if (published()) {
+  <div class="backdrop">
+    <div class="toast" role="status">
+      <p class="toast__text">Your survey is now published</p>
+      <button type="button" class="toast__close" aria-label="Close" (click)="closeOverlay()">
+        <span class="icon icon--close" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+}

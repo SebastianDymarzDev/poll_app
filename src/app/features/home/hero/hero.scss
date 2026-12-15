@@ -35,6 +35,7 @@
   color: var(--color-text-dark);
   font-weight: 700;
   font-size: 20px;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s;
 
@@ -175,8 +176,49 @@ $delay: (
   }
 }
 
-@media (max-width: 640px) {
+// ---------- Mobile (Figma Responsive) ----------
+// Reihenfolge: Titel, Illustration, Text, Button (mittig)
+@media (max-width: 768px) {
+  .hero {
+    gap: 24px;
+    padding-top: 8px;
+    padding-bottom: 64px;
+  }
+
+  // Inhalt auflösen, damit die Illustration zwischen Titel und Text rutschen kann
+  .hero__content {
+    display: contents;
+  }
+
+  .hero__title {
+    order: 1;
+    font-size: 54px; // bricht wie in Figma in drei Zeilen um
+    line-height: 1.1;
+  }
+
   .hero__illustration {
+    order: 2;
     width: 260px;
+  }
+
+  .hero__text {
+    order: 3;
+    margin-top: 0;
+    font-size: 16px;
+  }
+
+  .hero__button {
+    order: 4;
+    justify-self: center;
+    margin-top: 0;
+    background: var(--color-accent);
+    font-size: 18px;
+  }
+
+  // kein Hover auf dem Handy: Plus-Icon immer sichtbar
+  .hero__button-icon {
+    width: 24px;
+    margin-left: 12px;
+    opacity: 1;
   }
 }

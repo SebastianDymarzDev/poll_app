@@ -66,3 +66,14 @@
     grid-template-columns: 1fr;
   }
 }
+
+// Mobil: kein "Create survey" im Header (laut Figma), dafür X in der Umfrage
+@media (max-width: 768px) {
+  .create-button {
+    display: none;
+  }
+
+  .page {
+    gap: 32px;
+  }
+}

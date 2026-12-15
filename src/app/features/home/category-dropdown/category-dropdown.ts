@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, input, model, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, input, model, signal } from '@angular/core';
 
 export const ALL_CATEGORIES = 'all';
 
@@ -18,9 +18,21 @@ export class CategoryDropdown {
   readonly categories = input.required<string[]>();
   /** Gewählte Kategorie, ALL_CATEGORIES für alle. Zweiseitig bindbar mit [(value)]. */
   readonly value = model<string>(ALL_CATEGORIES);
+  /** Text auf dem Button. */
+  readonly label = input('Sort by categories');
+  /** Erste Option für "alle", null blendet sie aus. */
+  readonly allLabel = input<string | null>('All Surveys');
+  /** true: Button zeigt die gewählte Kategorie statt des Labels. */
+  readonly showSelected = input(false);
 
   readonly all = ALL_CATEGORIES;
   readonly open = signal(false);
+
+  readonly buttonText = computed(() =>
+    this.showSelected() && this.value() && this.value() !== ALL_CATEGORIES
+      ? this.value()
+      : this.label(),
+  );
 
   toggle(): void {
     this.open.update((o) => !o);

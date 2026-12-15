@@ -1,11 +1,10 @@
-import { Component, output } from '@angular/core';
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-hero',
+  imports: [RouterLink],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })
-export class Hero {
-  /** Ziel noch offen (Route zum Erstellen gibt es noch nicht). */
-  readonly newSurvey = output<void>();
-}
+export class Hero {}
