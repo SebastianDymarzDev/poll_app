@@ -33,6 +33,7 @@
           },
           "configurations": {
             "production": {
+              "baseHref": "/angular-projects/poll_app/",
               "budgets": [
                 {
                   "type": "initial",

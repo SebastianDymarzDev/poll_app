@@ -1,0 +1,7 @@
+RewriteEngine On
+RewriteBase /angular-projects/poll_app/
+
+# Serve existing files directly, let Angular handle all other paths
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
