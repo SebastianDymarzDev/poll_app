@@ -21,9 +21,13 @@
     <p class="description">{{ survey().description }}</p>
   }
 
+  @if (voteMessage()) {
+    <p class="vote-message" role="status">{{ voteMessage() }}</p>
+  }
+
   <form class="questions" (submit)="$event.preventDefault(); submit()">
     @for (question of survey().questions; track question.id; let questionIndex = $index) {
-      <fieldset class="question" [disabled]="!isActive()">
+      <fieldset class="question" [disabled]="!isActive() || voteMessage() !== null">
         <legend class="question__title">
           <span class="question__number">{{ questionIndex + 1 }}.</span>
           <span>{{ question.text }}</span>
@@ -54,7 +58,7 @@
       <p class="empty">This survey has no questions yet.</p>
     }
 
-    @if (isActive()) {
+    @if (isActive() && !voteMessage()) {
       <div class="actions">
         @if (submitFailed()) {
           <p class="error" role="alert">Your answers could not be saved. Please try again.</p>

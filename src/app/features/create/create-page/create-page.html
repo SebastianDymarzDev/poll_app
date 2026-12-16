@@ -1,5 +1,5 @@
 <dialog #dialog class="dialog" aria-label="Create new survey" (cancel)="cancel()">
-  <app-header class="create-header" theme="light" [homeLink]="true" (logoClick)="goHome()" />
+  <app-header class="create-header" theme="light" [homeLink]="true" (logoClick)="cancel()" />
   <form class="card" [formGroup]="form" (ngSubmit)="publish()">
     <div class="card__head">
       <div class="card__heading">
@@ -150,7 +150,7 @@
   <div class="backdrop">
     <div class="toast" role="status">
       <p class="toast__text">Your survey is now published</p>
-      <button type="button" class="toast__close" aria-label="Close" (click)="closeOverlay()">
+      <button type="button" class="toast__close" aria-label="Close" (click)="cancel()">
         <span class="icon icon--close" aria-hidden="true"></span>
       </button>
     </div>

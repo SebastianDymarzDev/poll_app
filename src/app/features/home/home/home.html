@@ -4,9 +4,7 @@
   <app-your-surveys />
 </main>
 
-@if (dialog.surveyId(); as surveyId) {
-  <app-survey-dialog [surveyId]="surveyId" (closed)="dialog.close()" />
-}
+<router-outlet />
 
 @if (createDialog.isOpen()) {
   <app-create-page (closed)="createDialog.close()" />

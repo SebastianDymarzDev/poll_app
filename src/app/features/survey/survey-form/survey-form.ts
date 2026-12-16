@@ -15,6 +15,8 @@ export class SurveyForm {
   /** Whether the answers are being stored, which disables the submit button. */
   readonly submitting = input(false);
   readonly submitFailed = input(false);
+  /** Message for users who have voted. Disables the form while it is set. */
+  readonly voteMessage = input<string | null>(null);
   /** Emits the selected answers on submit. */
   readonly submitted = output<SurveyAnswers>();
   /** Emits when the close button is clicked, which is only visible on mobile. */

@@ -36,6 +36,10 @@
   padding-bottom: 40px;
 }
 
+.message {
+  font-size: 18px;
+}
+
 @media (max-width: 1200px) {
   .page {
     grid-template-columns: 1fr;

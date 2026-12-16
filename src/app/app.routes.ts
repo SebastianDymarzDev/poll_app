@@ -5,6 +5,13 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./features/home/home/home').then((module) => module.Home),
+    children: [
+      {
+        path: 'survey/:surveyId',
+        loadComponent: () =>
+          import('./features/survey/survey-dialog/survey-dialog').then((module) => module.SurveyDialog),
+      },
+    ],
   },
   { path: '**', redirectTo: '' },
 ];

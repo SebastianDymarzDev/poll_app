@@ -1,5 +1,5 @@
-<dialog #dialog class="dialog" [attr.aria-label]="survey()?.title ?? 'Survey'" (close)="closed.emit()">
-  <app-header theme="light" [homeLink]="true" (logoClick)="close()">
+<dialog #dialog class="dialog" [attr.aria-label]="survey()?.title ?? 'Survey'" (close)="close()">
+  <app-header theme="light" [homeLink]="true">
     <button type="button" (click)="createDialog.open()" class="create-button">
       Create survey
       <svg class="create-button__icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -11,9 +11,11 @@
 
   <div class="page container">
     @if (survey(); as survey) {
-    <app-survey-form [survey]="survey" [(answers)]="draftAnswers" [submitting]="submitting()" [submitFailed]="submitFailed()"
+    <app-survey-form [survey]="survey" [(answers)]="draftAnswers" [submitting]="submitting()" [submitFailed]="submitFailed()" [voteMessage]="voteMessage()"
       (submitted)="onSubmit($event)" (closed)="close()" />
     <app-survey-results [survey]="survey" [responses]="responses()" />
+    } @else if (!surveyService.loading()) {
+    <p class="message">This survey could not be found.</p>
     }
   </div>
 </dialog>

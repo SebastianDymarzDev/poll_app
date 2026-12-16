@@ -14,7 +14,6 @@ import { SurveyService } from '../../../core/services/survey.service';
 import { SURVEY_CATEGORIES, Survey, SurveyDraft } from '../../../core/models/survey.model';
 import { CategoryDropdown } from '../../home/category-dropdown/category-dropdown';
 import { Header } from '../../../layout/header/header';
-import { SurveyDialogService } from '../../../core/services/survey-dialog.service';
 import { LETTERS } from '../../../shared/constants/letters';
 import { getToday, notBlank, notInPast } from '../../../shared/validators/form-validators';
 
@@ -33,7 +32,6 @@ const OVERLAY_DURATION = 3000;
 export class CreatePage {
   private readonly formBuilder = inject(FormBuilder).nonNullable;
   private readonly surveyService = inject(SurveyService);
-  private readonly surveyDialog = inject(SurveyDialogService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
@@ -164,14 +162,8 @@ export class CreatePage {
     return this.answersOf(questionIndex).controls.some((answer) => this.isInvalid(answer));
   }
 
-  /** Discards the input and closes the dialog. */
+  /** Closes the dialog. Input that has not been published is discarded. */
   cancel(): void {
-    this.closed.emit();
-  }
-
-  /** Closes this dialog and the survey dialog behind it, so the home page is visible. */
-  goHome(): void {
-    this.surveyDialog.close();
     this.closed.emit();
   }
 
@@ -207,7 +199,7 @@ export class CreatePage {
     try {
       this.published.set(await this.surveyService.createSurvey(this.buildDraft()));
       if (this.destroyRef.destroyed) return;
-      this.overlayTimer = setTimeout(() => this.closeOverlay(), OVERLAY_DURATION);
+      this.overlayTimer = setTimeout(() => this.cancel(), OVERLAY_DURATION);
     } catch {
       this.publishFailed.set(true);
     } finally {
@@ -233,12 +225,5 @@ export class CreatePage {
         answers: question.answers.map((answer) => answer.trim()),
       })),
     };
-  }
-
-  /** Closes the confirmation overlay together with the dialog. */
-  closeOverlay(): void {
-    clearTimeout(this.overlayTimer);
-    this.published.set(null);
-    this.closed.emit();
   }
 }
