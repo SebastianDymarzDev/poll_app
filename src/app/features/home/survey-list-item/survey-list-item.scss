@@ -30,14 +30,17 @@
 }
 
 .item__category {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--color-accent-soft);
 }
 
 .item__title {
   margin: 8px 0 0;
+  overflow: hidden;
   font-size: 24px;
   font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .item__badge {
@@ -48,7 +51,7 @@
   border-radius: 12px 4px 4px 4px;
   background: var(--color-accent-soft);
   color: var(--color-text-dark);
-  font-size: 13px;
+  font-size: 16px;
 }
 
 @media (max-width: 768px) {

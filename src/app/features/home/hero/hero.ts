@@ -1,11 +1,12 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { CreateDialogService } from '../../../core/services/create-dialog.service';
 
-/** Intro section of the home page with the link to create a survey. */
+/** Intro section of the home page with the button to create a survey. */
 @Component({
   selector: 'app-hero',
-  imports: [RouterLink],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })
-export class Hero {}
+export class Hero {
+  protected readonly createDialog = inject(CreateDialogService);
+}

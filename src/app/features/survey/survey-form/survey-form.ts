@@ -1,4 +1,4 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, input, model, output } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Survey, SurveyAnswers, getSurveyStatus } from '../../../core/models/survey.model';
 import { LETTERS } from '../../../shared/constants/letters';
@@ -21,7 +21,8 @@ export class SurveyForm {
   readonly closed = output<void>();
 
   readonly letters = LETTERS;
-  readonly answers = signal<SurveyAnswers>({});
+  /** Current selection. Shared with the dialog, so the results can show a live preview. */
+  readonly answers = model<SurveyAnswers>({});
 
   readonly isActive = computed(() => getSurveyStatus(this.survey()) === 'active');
 

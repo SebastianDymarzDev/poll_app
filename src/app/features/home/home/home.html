@@ -7,3 +7,7 @@
 @if (dialog.surveyId(); as surveyId) {
   <app-survey-dialog [surveyId]="surveyId" (closed)="dialog.close()" />
 }
+
+@if (createDialog.isOpen()) {
+  <app-create-page (closed)="createDialog.close()" />
+}

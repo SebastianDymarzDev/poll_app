@@ -5,13 +5,13 @@
       Create and share surveys in minutes – from team events to workplace culture. Collect opinions,
       engage your audience, and turn feedback into action.
     </p>
-    <a routerLink="/create" class="hero__button">
+    <button type="button" (click)="createDialog.open()" class="hero__button">
       New survey
       <svg class="hero__button-icon" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="10" />
         <path d="M12 7v10M7 12h10" />
       </svg>
-    </a>
+    </button>
   </div>
 
   <div class="hero__illustration" aria-hidden="true">

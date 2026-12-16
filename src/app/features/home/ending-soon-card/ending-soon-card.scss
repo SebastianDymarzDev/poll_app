@@ -32,7 +32,7 @@
 }
 
 .card__category {
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .card__title {
@@ -40,6 +40,7 @@
   font-size: 26px;
   font-weight: 700;
   line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .card__badge {
@@ -48,7 +49,7 @@
   padding: 2px 8px;
   border-radius: 4px 12px 4px 4px;
   background: var(--color-accent-soft);
-  font-size: 13px;
+  font-size: 16px;
   transition: background-color 0.2s;
 }
 

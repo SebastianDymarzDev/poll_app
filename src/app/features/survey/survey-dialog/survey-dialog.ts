@@ -10,7 +10,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { CreateDialogService } from '../../../core/services/create-dialog.service';
 import { Header } from '../../../layout/header/header';
 import { SurveyService } from '../../../core/services/survey.service';
 import { SurveyAnswers } from '../../../core/models/survey.model';
@@ -20,12 +20,13 @@ import { SurveyResults } from '../survey-results/survey-results';
 /** Full-screen dialog to answer a survey and view its results. */
 @Component({
   selector: 'app-survey-dialog',
-  imports: [RouterLink, Header, SurveyForm, SurveyResults],
+  imports: [Header, SurveyForm, SurveyResults],
   templateUrl: './survey-dialog.html',
   styleUrl: './survey-dialog.scss',
 })
 export class SurveyDialog {
   protected readonly surveyService = inject(SurveyService);
+  protected readonly createDialog = inject(CreateDialogService);
 
   readonly surveyId = input.required<string>();
   /** Emits when the dialog has been closed. */
@@ -37,8 +38,15 @@ export class SurveyDialog {
     return this.surveyService.getById(this.surveyId());
   });
 
+  /** Current selection in the form, not stored yet. */
+  readonly draftAnswers = signal<SurveyAnswers>({});
+
+  /** Stored responses plus the current selection as a preview. */
   readonly responses = computed(() => {
-    return this.surveyService.responsesFor(this.surveyId());
+    const answers = this.draftAnswers();
+    const stored = this.surveyService.responsesFor(this.surveyId());
+    const hasSelection = Object.values(answers).some((optionIds) => optionIds.length > 0);
+    return hasSelection ? [...stored, { id: 'draft', surveyId: this.surveyId(), answers }] : stored;
   });
 
   /** Whether the answers are currently being stored. */

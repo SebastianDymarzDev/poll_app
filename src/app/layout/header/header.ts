@@ -21,6 +21,6 @@ export class Header {
   readonly logoClick = output<void>();
 
   readonly logoSrc = computed(() =>
-    this.theme() === 'dark' ? 'images/logo_orange.png' : 'images/logo_purple_dark.png',
+    this.theme() === 'dark' ? 'images/logo_orange.svg' : 'images/logo_purple_dark.svg',
   );
 }

@@ -1,17 +1,17 @@
 <dialog #dialog class="dialog" [attr.aria-label]="survey()?.title ?? 'Survey'" (close)="closed.emit()">
   <app-header theme="light" [homeLink]="true" (logoClick)="close()">
-    <a routerLink="/create" class="create-button">
+    <button type="button" (click)="createDialog.open()" class="create-button">
       Create survey
       <svg class="create-button__icon" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="10" />
         <path d="M12 7v10M7 12h10" />
       </svg>
-    </a>
+    </button>
   </app-header>
 
   <div class="page container">
     @if (survey(); as survey) {
-    <app-survey-form [survey]="survey" [submitting]="submitting()" [submitFailed]="submitFailed()"
+    <app-survey-form [survey]="survey" [(answers)]="draftAnswers" [submitting]="submitting()" [submitFailed]="submitFailed()"
       (submitted)="onSubmit($event)" (closed)="close()" />
     <app-survey-results [survey]="survey" [responses]="responses()" />
     }

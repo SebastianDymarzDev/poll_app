@@ -30,13 +30,13 @@
 
 .page {
   display: grid;
-  grid-template-columns: minmax(0, 700px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 700px) minmax(280px, 1fr);
   gap: 40px;
   align-items: start;
   padding-bottom: 40px;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   .page {
     grid-template-columns: 1fr;
   }

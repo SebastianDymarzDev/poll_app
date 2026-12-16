@@ -6,10 +6,5 @@ export const routes: Routes = [
     path: '',
     loadComponent: () => import('./features/home/home/home').then((module) => module.Home),
   },
-  {
-    path: 'create',
-    loadComponent: () =>
-      import('./features/create/create-page/create-page').then((module) => module.CreatePage),
-  },
   { path: '**', redirectTo: '' },
 ];

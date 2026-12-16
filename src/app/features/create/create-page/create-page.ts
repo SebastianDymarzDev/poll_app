@@ -1,20 +1,29 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  Injector,
+  afterNextRender,
+  inject,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { FormArray, FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Location } from '@angular/common';
-import { Router } from '@angular/router';
 import { SurveyService } from '../../../core/services/survey.service';
 import { SURVEY_CATEGORIES, Survey, SurveyDraft } from '../../../core/models/survey.model';
 import { CategoryDropdown } from '../../home/category-dropdown/category-dropdown';
 import { Header } from '../../../layout/header/header';
 import { SurveyDialogService } from '../../../core/services/survey-dialog.service';
 import { LETTERS } from '../../../shared/constants/letters';
+import { getToday, notBlank, notInPast } from '../../../shared/validators/form-validators';
 
 /** Minimum number of answers per question. */
 const MIN_ANSWERS = 2;
 /** Time in milliseconds until the confirmation overlay closes by itself. */
 const OVERLAY_DURATION = 3000;
 
-/** Page with the form to create and publish a survey. */
+/** Dialog with the form to create and publish a survey. */
 @Component({
   selector: 'app-create-page',
   imports: [ReactiveFormsModule, CategoryDropdown, Header],
@@ -24,17 +33,22 @@ const OVERLAY_DURATION = 3000;
 export class CreatePage {
   private readonly formBuilder = inject(FormBuilder).nonNullable;
   private readonly surveyService = inject(SurveyService);
-  protected readonly surveyDialog = inject(SurveyDialogService);
-  private readonly router = inject(Router);
-  private readonly location = inject(Location);
+  private readonly surveyDialog = inject(SurveyDialogService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
+  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private overlayTimer?: ReturnType<typeof setTimeout>;
 
+  /** Emits when the dialog should be closed. */
+  readonly closed = output<void>();
   readonly letters = LETTERS;
   readonly categories = [...SURVEY_CATEGORIES];
+  /** Earliest selectable end date. */
+  readonly today = getToday();
 
   readonly form = this.formBuilder.group({
-    title: ['', Validators.required],
-    endsAt: [''],
+    title: ['', notBlank],
+    endsAt: ['', notInPast],
     category: ['', Validators.required],
     description: [''],
     questions: this.formBuilder.array([this.newQuestion()]),
@@ -42,12 +56,15 @@ export class CreatePage {
 
   /** The published survey, set while the confirmation overlay is visible. */
   readonly published = signal<Survey | null>(null);
+  /** Whether the user has tried to publish an incomplete form. */
+  readonly publishRejected = signal(false);
   /** Whether the survey is currently being stored. */
   readonly publishing = signal(false);
   readonly publishFailed = signal(false);
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.overlayTimer));
+    afterNextRender(() => this.dialog().nativeElement.showModal());
+    this.destroyRef.onDestroy(() => clearTimeout(this.overlayTimer));
   }
 
   /** Form array with all questions. */
@@ -70,7 +87,7 @@ export class CreatePage {
    * @returns The new form control.
    */
   private newAnswer(): FormControl<string> {
-    return this.formBuilder.control('', Validators.required);
+    return this.formBuilder.control('', notBlank);
   }
 
   /**
@@ -80,15 +97,15 @@ export class CreatePage {
    */
   private newQuestion() {
     return this.formBuilder.group({
-      text: ['', Validators.required],
+      text: ['', notBlank],
       multiple: [false],
       answers: this.formBuilder.array(Array.from({ length: MIN_ANSWERS }, () => this.newAnswer())),
     });
   }
 
-  /** Empties a single field. */
+  /** Empties a single field and hides its error message. */
   clear(control: FormControl<string>): void {
-    control.setValue('');
+    control.reset();
   }
 
   /** Applies the category selected in the dropdown. */
@@ -106,11 +123,9 @@ export class CreatePage {
   deleteQuestion(index: number): void {
     if (index === 0) {
       const firstQuestion = this.questions.at(0);
-      firstQuestion.controls.text.setValue('');
-      firstQuestion.controls.multiple.setValue(false);
       const answers = firstQuestion.controls.answers;
       while (answers.length > MIN_ANSWERS) answers.removeAt(answers.length - 1);
-      answers.controls.forEach((answer) => answer.setValue(''));
+      firstQuestion.reset();
     } else {
       this.questions.removeAt(index);
     }
@@ -127,7 +142,7 @@ export class CreatePage {
     if (answers.length > MIN_ANSWERS) {
       answers.removeAt(answerIndex);
     } else {
-      answers.at(answerIndex).setValue('');
+      answers.at(answerIndex).reset();
     }
   }
 
@@ -140,21 +155,49 @@ export class CreatePage {
     return control.invalid && control.touched;
   }
 
-  /** Discards the input and leaves the page. */
+  /**
+   * Checks whether the message for missing answers should be displayed.
+   *
+   * @returns `true` if at least one answer of the question is displayed as invalid.
+   */
+  hasInvalidAnswer(questionIndex: number): boolean {
+    return this.answersOf(questionIndex).controls.some((answer) => this.isInvalid(answer));
+  }
+
+  /** Discards the input and closes the dialog. */
   cancel(): void {
-    this.goBack();
+    this.closed.emit();
+  }
+
+  /** Closes this dialog and the survey dialog behind it, so the home page is visible. */
+  goHome(): void {
+    this.surveyDialog.close();
+    this.closed.emit();
   }
 
   /**
-   * Creates the survey and shows the confirmation overlay. Marks all fields as touched if the form is invalid.
+   * Creates the survey and shows the confirmation overlay. Shows all error messages if the form is invalid.
    */
   async publish(): Promise<void> {
     if (this.publishing()) return;
     if (this.form.invalid) {
-      this.form.markAllAsTouched();
+      this.rejectPublish();
       return;
     }
     await this.saveSurvey();
+  }
+
+  /** Shows all error messages and moves the focus to the first invalid field. */
+  private rejectPublish(): void {
+    this.publishRejected.set(true);
+    this.form.markAllAsTouched();
+    afterNextRender(
+      () =>
+        this.dialog()
+          .nativeElement.querySelector<HTMLElement>('.input--invalid, .category--invalid button')
+          ?.focus(),
+      { injector: this.injector },
+    );
   }
 
   /** Stores the survey and shows the overlay, or a message if storing fails. */
@@ -163,6 +206,7 @@ export class CreatePage {
     this.publishFailed.set(false);
     try {
       this.published.set(await this.surveyService.createSurvey(this.buildDraft()));
+      if (this.destroyRef.destroyed) return;
       this.overlayTimer = setTimeout(() => this.closeOverlay(), OVERLAY_DURATION);
     } catch {
       this.publishFailed.set(true);
@@ -191,23 +235,10 @@ export class CreatePage {
     };
   }
 
-  /** Closes the confirmation overlay and leaves the page. */
+  /** Closes the confirmation overlay together with the dialog. */
   closeOverlay(): void {
     clearTimeout(this.overlayTimer);
     this.published.set(null);
-    this.goBack();
-  }
-
-  /**
-   * Navigates back within the app. Falls back to the home page if `/create` was opened directly,
-   * so the user does not leave the app.
-   */
-  private goBack(): void {
-    const state = this.location.getState() as { navigationId?: number } | null;
-    if ((state?.navigationId ?? 1) > 1) {
-      this.location.back();
-    } else {
-      this.router.navigate(['/']);
-    }
+    this.closed.emit();
   }
 }

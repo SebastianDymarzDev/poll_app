@@ -1,5 +1,5 @@
-<app-header class="create-header" theme="light" [homeLink]="true" (logoClick)="surveyDialog.close()" />
-<main class="page container">
+<dialog #dialog class="dialog" aria-label="Create new survey" (cancel)="cancel()">
+  <app-header class="create-header" theme="light" [homeLink]="true" (logoClick)="goHome()" />
   <form class="card" [formGroup]="form" (ngSubmit)="publish()">
     <div class="card__head">
       <div class="card__heading">
@@ -16,19 +16,16 @@
       <div class="meta">
         <div class="meta__left">
           <div class="field">
-            <label class="label" for="survey-title">Survey name</label>
-            <input
-              id="survey-title"
-              class="input"
-              [class.input--invalid]="isInvalid(form.controls.title)"
-              formControlName="title"
-            />
-            <button
-              type="button"
-              class="icon-button"
-              aria-label="Clear survey name"
-              (click)="clear(form.controls.title)"
-            >
+            <label class="label" for="survey-title">
+              Survey name
+              @if (isInvalid(form.controls.title)) {
+              <span class="label__error">Enter a name</span>
+              }
+            </label>
+            <input id="survey-title" class="input" [class.input--invalid]="isInvalid(form.controls.title)"
+              formControlName="title" maxlength="40" />
+            <button type="button" class="icon-button" aria-label="Clear survey name"
+              (click)="clear(form.controls.title)">
               <span class="icon icon--trash" aria-hidden="true"></span>
             </button>
           </div>
@@ -36,28 +33,25 @@
           <div class="meta__row">
             <div class="field field--date">
               <label class="label" for="survey-end">
-                Set end date <span class="label__optional">(optional)</span>
+                Set end date
+                @if (isInvalid(form.controls.endsAt)) {
+                <span class="label__error">Must be today or later</span>
+                } @else {
+                <span class="label__optional">(optional)</span>
+                }
               </label>
-              <input id="survey-end" class="input" type="date" formControlName="endsAt" />
-              <button
-                type="button"
-                class="icon-button"
-                aria-label="Clear end date"
-                (click)="clear(form.controls.endsAt)"
-              >
+              <input id="survey-end" class="input" [class.input--invalid]="isInvalid(form.controls.endsAt)" type="date"
+                formControlName="endsAt" [min]="today" max="9999-12-31" />
+              <button type="button" class="icon-button" aria-label="Clear end date"
+                (click)="clear(form.controls.endsAt)">
                 <span class="icon icon--trash" aria-hidden="true"></span>
               </button>
             </div>
 
             <div class="category" [class.category--invalid]="isInvalid(form.controls.category)">
               <app-category-dropdown
-                label="Choose category"
-                [allLabel]="null"
-                [showSelected]="true"
-                [categories]="categories"
-                [value]="form.controls.category.value"
-                (valueChange)="setCategory($event)"
-              />
+                [label]="isInvalid(form.controls.category) ? 'Category is required' : 'Choose category'" [allLabel]="null" [showSelected]="true"
+                [categories]="categories" [value]="form.controls.category.value" (valueChange)="setCategory($event)" />
             </div>
           </div>
         </div>
@@ -66,18 +60,10 @@
           <label class="label" for="survey-description">
             Describing text <span class="label__optional">(optional)</span>
           </label>
-          <textarea
-            id="survey-description"
-            class="input input--textarea"
-            rows="4"
-            formControlName="description"
-          ></textarea>
-          <button
-            type="button"
-            class="icon-button"
-            aria-label="Clear describing text"
-            (click)="clear(form.controls.description)"
-          >
+          <textarea id="survey-description" class="input input--textarea" rows="4"
+            formControlName="description" maxlength="500"></textarea>
+          <button type="button" class="icon-button" aria-label="Clear describing text"
+            (click)="clear(form.controls.description)">
             <span class="icon icon--trash" aria-hidden="true"></span>
           </button>
         </div>
@@ -85,65 +71,57 @@
 
       <div class="questions" formArrayName="questions">
         @for (question of questions.controls; track question; let questionIndex = $index) {
-          <fieldset class="question" [formGroupName]="questionIndex">
-            <div class="question__head">
-              <label class="label" [for]="'question-' + questionIndex">{{ questionIndex + 1 }}. Question</label>
-              <button
-                type="button"
-                class="icon-button"
-                [attr.aria-label]="questionIndex === 0 ? 'Clear question 1' : 'Delete question ' + (questionIndex + 1)"
-                (click)="deleteQuestion(questionIndex)"
-              >
+        <fieldset class="question" [formGroupName]="questionIndex">
+          <div class="question__head">
+            <label class="label" [for]="'question-' + questionIndex">
+              {{ questionIndex + 1 }}. Question
+              @if (isInvalid(question.controls.text)) {
+              <span class="label__error">Enter a question</span>
+              }
+            </label>
+            <button type="button" class="icon-button"
+              [attr.aria-label]="questionIndex === 0 ? 'Clear question 1' : 'Delete question ' + (questionIndex + 1)"
+              (click)="deleteQuestion(questionIndex)">
+              <span class="icon icon--trash" aria-hidden="true"></span>
+            </button>
+          </div>
+          <input [id]="'question-' + questionIndex" class="input input--small"
+            [class.input--invalid]="isInvalid(question.controls.text)" formControlName="text"
+            placeholder="Your question" />
+
+          <div class="answers__head">
+            <span class="label">Answers</span>
+            <label class="multiple">
+              <input type="checkbox" class="multiple__box" formControlName="multiple" />
+              Allow multiple answers.
+            </label>
+          </div>
+
+          <ol class="answers" formArrayName="answers">
+            @for (answer of answersOf(questionIndex).controls; track answer; let answerIndex = $index) {
+            <li class="answer">
+              <label class="answer__letter" [for]="'question-' + questionIndex + '-answer-' + answerIndex">{{
+                letters[answerIndex] }}.</label>
+              <input [id]="'question-' + questionIndex + '-answer-' + answerIndex" class="input"
+                [class.input--invalid]="isInvalid(answer)" [formControlName]="answerIndex" />
+              <button type="button" class="icon-button" [attr.aria-label]="'Delete answer ' + letters[answerIndex]"
+                (click)="deleteAnswer(questionIndex, answerIndex)">
                 <span class="icon icon--trash" aria-hidden="true"></span>
               </button>
-            </div>
-            <input
-              [id]="'question-' + questionIndex"
-              class="input input--small"
-              [class.input--invalid]="isInvalid(question.controls.text)"
-              formControlName="text"
-              placeholder="Your question"
-            />
+            </li>
+            }
+          </ol>
 
-            <div class="answers__head">
-              <span class="label">Answers</span>
-              <label class="multiple">
-                <input type="checkbox" class="multiple__box" formControlName="multiple" />
-                Allow multiple answers.
-              </label>
-            </div>
-
-            <ol class="answers" formArrayName="answers">
-              @for (answer of answersOf(questionIndex).controls; track answer; let answerIndex = $index) {
-                <li class="answer">
-                  <label
-                    class="answer__letter"
-                    [for]="'question-' + questionIndex + '-answer-' + answerIndex"
-                    >{{ letters[answerIndex] }}.</label
-                  >
-                  <input
-                    [id]="'question-' + questionIndex + '-answer-' + answerIndex"
-                    class="input"
-                    [class.input--invalid]="isInvalid(answer)"
-                    [formControlName]="answerIndex"
-                  />
-                  <button
-                    type="button"
-                    class="icon-button"
-                    [attr.aria-label]="'Delete answer ' + letters[answerIndex]"
-                    (click)="deleteAnswer(questionIndex, answerIndex)"
-                  >
-                    <span class="icon icon--trash" aria-hidden="true"></span>
-                  </button>
-                </li>
-              }
-            </ol>
-
+          <div class="answers__foot">
             <button type="button" class="link-button" (click)="addAnswer(questionIndex)">
               Add answer
               <span class="icon icon--plus" aria-hidden="true"></span>
             </button>
-          </fieldset>
+            @if (hasInvalidAnswer(questionIndex)) {
+            <span class="label__error">Fill in all answers</span>
+            }
+          </div>
+        </fieldset>
         }
 
         <div class="questions__add">
@@ -156,10 +134,10 @@
     </div>
 
     <div class="card__foot">
-      @if (form.invalid && form.touched) {
-        <p class="error" role="alert">Please fill in the survey name, category, every question and answer.</p>
+      @if (form.invalid && publishRejected()) {
+      <p class="error" role="alert">Please check the highlighted fields.</p>
       } @else if (publishFailed()) {
-        <p class="error" role="alert">Your survey could not be published. Please try again.</p>
+      <p class="error" role="alert">Your survey could not be published. Please try again.</p>
       }
       <button type="submit" class="publish" [disabled]="publishing() || published()">
         Publish
@@ -167,9 +145,8 @@
       </button>
     </div>
   </form>
-</main>
 
-@if (published()) {
+  @if (published()) {
   <div class="backdrop">
     <div class="toast" role="status">
       <p class="toast__text">Your survey is now published</p>
@@ -178,4 +155,6 @@
       </button>
     </div>
   </div>
-}
+  }
+
+</dialog>
