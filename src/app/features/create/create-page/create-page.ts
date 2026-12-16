@@ -42,6 +42,9 @@ export class CreatePage {
 
   /** The published survey, set while the confirmation overlay is visible. */
   readonly published = signal<Survey | null>(null);
+  /** Whether the survey is currently being stored. */
+  readonly publishing = signal(false);
+  readonly publishFailed = signal(false);
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.overlayTimer));
@@ -146,12 +149,26 @@ export class CreatePage {
    * Creates the survey and shows the confirmation overlay. Marks all fields as touched if the form is invalid.
    */
   async publish(): Promise<void> {
+    if (this.publishing()) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
-    this.published.set(await this.surveyService.createSurvey(this.buildDraft()));
-    this.overlayTimer = setTimeout(() => this.closeOverlay(), OVERLAY_DURATION);
+    await this.saveSurvey();
+  }
+
+  /** Stores the survey and shows the overlay, or a message if storing fails. */
+  private async saveSurvey(): Promise<void> {
+    this.publishing.set(true);
+    this.publishFailed.set(false);
+    try {
+      this.published.set(await this.surveyService.createSurvey(this.buildDraft()));
+      this.overlayTimer = setTimeout(() => this.closeOverlay(), OVERLAY_DURATION);
+    } catch {
+      this.publishFailed.set(true);
+    } finally {
+      this.publishing.set(false);
+    }
   }
 
   /**

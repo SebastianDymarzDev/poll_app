@@ -3,9 +3,11 @@ import {
   ElementRef,
   afterNextRender,
   computed,
+  effect,
   inject,
   input,
   output,
+  signal,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -39,8 +41,13 @@ export class SurveyDialog {
     return this.surveyService.responsesFor(this.surveyId());
   });
 
+  /** Whether the answers are currently being stored. */
+  readonly submitting = signal(false);
+  readonly submitFailed = signal(false);
+
   constructor() {
     afterNextRender(() => this.dialog().nativeElement.showModal());
+    effect((onCleanup) => onCleanup(this.surveyService.watchResponses(this.surveyId())));
   }
 
   /**
@@ -52,9 +59,18 @@ export class SurveyDialog {
     this.closed.emit();
   }
 
-  /** Stores the answers and closes the dialog. */
+  /** Stores the answers and closes the dialog. Keeps it open with a message if storing fails. */
   async onSubmit(answers: SurveyAnswers): Promise<void> {
-    await this.surveyService.submitResponse(this.surveyId(), answers);
-    this.close();
+    if (this.submitting()) return;
+    this.submitting.set(true);
+    this.submitFailed.set(false);
+    try {
+      await this.surveyService.submitResponse(this.surveyId(), answers);
+      this.close();
+    } catch {
+      this.submitFailed.set(true);
+    } finally {
+      this.submitting.set(false);
+    }
   }
 }

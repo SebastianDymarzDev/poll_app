@@ -158,8 +158,10 @@
     <div class="card__foot">
       @if (form.invalid && form.touched) {
         <p class="error" role="alert">Please fill in the survey name, category, every question and answer.</p>
+      } @else if (publishFailed()) {
+        <p class="error" role="alert">Your survey could not be published. Please try again.</p>
       }
-      <button type="submit" class="publish">
+      <button type="submit" class="publish" [disabled]="publishing() || published()">
         Publish
         <span class="icon icon--check publish__icon" aria-hidden="true"></span>
       </button>

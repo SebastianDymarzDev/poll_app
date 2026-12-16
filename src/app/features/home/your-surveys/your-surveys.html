@@ -42,6 +42,10 @@
           <li><app-survey-list-item [survey]="survey" /></li>
         }
       </ul>
+    } @else if (loading()) {
+      <p class="empty">Loading surveys...</p>
+    } @else if (loadFailed()) {
+      <p class="empty" role="alert">The surveys could not be loaded. Please try again later.</p>
     } @else {
       <p class="empty">No surveys found.</p>
     }

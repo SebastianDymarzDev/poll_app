@@ -29,6 +29,7 @@ export type SurveyAnswers = Record<string, string[]>;
 
 /** One submitted participation. */
 export interface SurveyResponse {
+  id: string;
   surveyId: string;
   answers: SurveyAnswers;
 }

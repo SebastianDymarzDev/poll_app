@@ -56,6 +56,9 @@
 
     @if (isActive()) {
       <div class="actions">
+        @if (submitFailed()) {
+          <p class="error" role="alert">Your answers could not be saved. Please try again.</p>
+        }
         <button type="submit" class="submit" [disabled]="!canSubmit()">
           <span class="submit__long">Complete survey</span>
           <span class="submit__short">Complete</span>

@@ -12,6 +12,9 @@ import { LETTERS } from '../../../shared/constants/letters';
 })
 export class SurveyForm {
   readonly survey = input.required<Survey>();
+  /** Whether the answers are being stored, which disables the submit button. */
+  readonly submitting = input(false);
+  readonly submitFailed = input(false);
   /** Emits the selected answers on submit. */
   readonly submitted = output<SurveyAnswers>();
   /** Emits when the close button is clicked, which is only visible on mobile. */
@@ -22,11 +25,12 @@ export class SurveyForm {
 
   readonly isActive = computed(() => getSurveyStatus(this.survey()) === 'active');
 
-  /** Whether the survey is active and every question has at least one answer. */
+  /** Whether the survey is active, not being submitted and every question has at least one answer. */
   readonly canSubmit = computed(() => {
     const answers = this.answers();
     return (
       this.isActive() &&
+      !this.submitting() &&
       this.survey().questions.length > 0 &&
       this.survey().questions.every((question) => (answers[question.id] ?? []).length > 0)
     );
@@ -63,10 +67,9 @@ export class SurveyForm {
     });
   }
 
-  /** Emits the answers and resets the form. */
+  /** Emits the answers. They stay selected, so nothing is lost if storing fails. */
   submit(): void {
     if (!this.canSubmit()) return;
     this.submitted.emit(this.answers());
-    this.answers.set({});
   }
 }

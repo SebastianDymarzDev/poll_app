@@ -15,6 +15,8 @@ import { ALL_CATEGORIES, CategoryDropdown } from '../category-dropdown/category-
 export class YourSurveys {
   private readonly surveyService = inject(SurveyService);
   private readonly surveys = this.surveyService.surveys;
+  readonly loading = this.surveyService.loading;
+  readonly loadFailed = this.surveyService.loadFailed;
 
   readonly status = signal<SurveyStatus>('active');
   readonly category = signal<string>(ALL_CATEGORIES);

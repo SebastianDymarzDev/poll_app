@@ -11,8 +11,9 @@
 
   <div class="page container">
     @if (survey(); as survey) {
-      <app-survey-form [survey]="survey" (submitted)="onSubmit($event)" (closed)="close()" />
-      <app-survey-results [survey]="survey" [responses]="responses()" />
+    <app-survey-form [survey]="survey" [submitting]="submitting()" [submitFailed]="submitFailed()"
+      (submitted)="onSubmit($event)" (closed)="close()" />
+    <app-survey-results [survey]="survey" [responses]="responses()" />
     }
   </div>
 </dialog>

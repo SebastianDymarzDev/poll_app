@@ -136,7 +136,15 @@
 .actions {
   grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.error {
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .submit {
